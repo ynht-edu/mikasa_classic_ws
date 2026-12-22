@@ -1,0 +1,5 @@
+static_transforms:
+  - parent_frame: base_link
+    child_frame: rangefinder_link
+    translation: { x: 0.0, y: 0.0, z: -0.05 }
+    rotation: { x: 0.0, y: 0.7071068, z: 0.0, w: 0.7071068 }

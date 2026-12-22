@@ -1,0 +1,40 @@
+/**/transport_eval:
+  ros__parameters:
+    uavs: ["uav_1", "uav_2"]
+    topics:
+      uav_odom: ground_truth/odom
+      latch_state: payload/latch_state
+      beam_odom: /payload/ground_truth/odom
+      contacts: /payload/contacts
+      phase: /planning/phase
+      prompt: /mission/prompt
+      events: /eval/events
+      score: /eval/score
+    rules:
+      placement_error: 0.12    # m, beam centre to pad centre
+      placed_height: 0.12      # m, beam centre above ground
+      tilt_deg: 10.0
+      uav_separation: 0.67     # m between centres, diagonal of the iris collision box
+      settle_time: 0.5         # s after the release before the placement is measured
+      time_limit: 25.0         # s from hover to settled, reported apart from the task result
+      max_duration: 180.0
+    # must match the world file
+    scene:
+      beam:
+        model: mikasa_beam
+        length: 1.256
+        radius: 0.028
+      uav:
+        radius: 0.235
+        bottom: 0.195
+      hurdle:
+        x: 0.0
+        width: 0.06
+        height: 0.25
+      pads: ["blue", "red"]
+      pad:
+        blue: [1.4, -0.9]
+        red: [1.4, 0.9]
+    output:
+      rate: 1.0
+      dir: ""

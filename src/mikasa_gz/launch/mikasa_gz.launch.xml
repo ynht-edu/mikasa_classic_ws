@@ -1,0 +1,62 @@
+<launch>
+    <arg name="headless" default="false" description="run the gazebo server only" />
+    <arg name="use_sitl" default="true" description="start one ardupilot SITL per drone" />
+    <arg name="world_file" default="mikasa_transport.sdf" />
+    <arg name="param_dir" default="$(find-pkg-share mikasa_gz)/config" />
+    <arg name="bridge_file" default="bridge.yaml" />
+    <arg name="spawn_file" default="spawn_vehicle.yaml" />
+    <arg name="latch_tf_file" default="payload_latch_tf.yaml" />
+    <arg name="latch_pose" default="0,0,-0.23,0,0,0" description="magnet x,y,z,roll,pitch,yaw in the vehicle frame" />
+    <arg name="ardu_param_dir" default="$(find-pkg-share mikasa_gz)/params" />
+    <arg name="sitl_dir" default="runs/sitl" />
+    <arg name="ardupilot_dir" default="$(env ARDUPILOT_HOME ardupilot)" description="ArduPilot checkout with a built SITL" />
+
+    <include file="$(find-pkg-share mikasa_gz)/launch/gazebo.launch.xml">
+        <arg name="headless" value="$(var headless)" />
+        <arg name="world_file" value="$(var world_file)" />
+        <arg name="param_dir" value="$(var param_dir)" />
+        <arg name="bridge_file" value="$(var bridge_file)" />
+    </include>
+
+    <group>
+        <include file="$(find-pkg-share mikasa_gz)/launch/spawn_vehicle.launch.xml">
+            <arg name="instance" value="0" />
+            <arg name="vehicle_name" value="uav_1" />
+            <arg name="latch_model" value="payload_latch_1" />
+            <arg name="latch_pose" value="$(var latch_pose)" />
+            <arg name="param_dir" value="$(var param_dir)" />
+            <arg name="spawn_file" value="$(var spawn_file)" />
+            <arg name="latch_tf_file" value="$(var latch_tf_file)" />
+        </include>
+    </group>
+    <group>
+        <include file="$(find-pkg-share mikasa_gz)/launch/spawn_vehicle.launch.xml">
+            <arg name="instance" value="1" />
+            <arg name="vehicle_name" value="uav_2" />
+            <arg name="latch_model" value="payload_latch_2" />
+            <arg name="latch_pose" value="$(var latch_pose)" />
+            <arg name="param_dir" value="$(var param_dir)" />
+            <arg name="spawn_file" value="$(var spawn_file)" />
+            <arg name="latch_tf_file" value="$(var latch_tf_file)" />
+        </include>
+    </group>
+
+    <group if="$(var use_sitl)">
+        <group>
+            <include file="$(find-pkg-share mikasa_gz)/launch/sitl.launch.xml">
+                <arg name="instance" value="0" />
+                <arg name="sitl_dir" value="$(var sitl_dir)" />
+                <arg name="ardupilot_dir" value="$(var ardupilot_dir)" />
+                <arg name="ardu_param_dir" value="$(var ardu_param_dir)" />
+            </include>
+        </group>
+        <group>
+            <include file="$(find-pkg-share mikasa_gz)/launch/sitl.launch.xml">
+                <arg name="instance" value="1" />
+                <arg name="sitl_dir" value="$(var sitl_dir)" />
+                <arg name="ardupilot_dir" value="$(var ardupilot_dir)" />
+                <arg name="ardu_param_dir" value="$(var ardu_param_dir)" />
+            </include>
+        </group>
+    </group>
+</launch>

@@ -1,0 +1,9 @@
+<launch>
+    <arg name="param_dir" default="$(find-pkg-share mikasa_mavros)/config" />
+    <arg name="bridge_file" default="bridge.yaml" />
+    <arg name="use_sim" default="false" />
+    <set_parameter name="use_sim_time" value="$(var use_sim)" />
+    <node pkg="mikasa_mavros" exec="bridge_node" name="bridge" output="screen">
+        <param from="$(var param_dir)/$(var bridge_file)" />
+    </node>
+</launch>

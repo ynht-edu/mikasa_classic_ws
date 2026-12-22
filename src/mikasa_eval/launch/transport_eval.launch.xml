@@ -1,0 +1,12 @@
+<launch>
+    <arg name="param_dir" default="$(find-pkg-share mikasa_eval)/config" />
+    <arg name="transport_eval_file" default="transport_eval.yaml" />
+    <arg name="output_dir" default="" description="folder for result.yaml and ground_truth.csv, empty writes nothing" />
+    <arg name="use_sim_time" default="true" />
+
+    <node pkg="mikasa_eval" exec="transport_eval_node" name="transport_eval" namespace="eval" output="screen">
+        <param from="$(var param_dir)/$(var transport_eval_file)" />
+        <param name="output.dir" value="$(var output_dir)" type="str" />
+        <param name="use_sim_time" value="$(var use_sim_time)" />
+    </node>
+</launch>

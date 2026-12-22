@@ -1,0 +1,14 @@
+/**:
+  ros__parameters:
+    plugin_allowlist:
+      - sys_status
+      - sys_time
+      - command
+      - param
+      - imu
+      - local_position
+      - global_position
+      - setpoint_raw
+      - odometry
+      - distance_sensor
+      - vibration

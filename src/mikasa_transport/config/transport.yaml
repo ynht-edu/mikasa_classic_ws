@@ -1,0 +1,70 @@
+/**/transport:
+  ros__parameters:
+    uavs: ["uav_1", "uav_2"]
+    rate: 20.0
+    topics:
+      pose: mavros/local_position/pose
+      mode: vehicle/mode
+      armed: vehicle/armed
+      setpoint: control/pose_setpoint
+      path: planning/path
+      attach: payload/attach
+      detach: payload/detach
+      latch_state: payload/latch_state
+      eyelet_1: /perception/payload/eyelet_1
+      eyelet_2: /perception/payload/eyelet_2
+      pad_blue: /perception/pad/blue
+      pad_red: /perception/pad/red
+      prompt: /mission/prompt
+      ready: /mission/ready
+      phase: /planning/phase
+      formation_error: /planning/formation_error
+    services:
+      guided: control/guided
+      arm: control/arm
+      takeoff: control/takeoff
+      land: control/land
+      request_period: 1.0
+    frames:
+      map: map
+    start:
+      require_ready: true
+      scene_samples: 10
+    takeoff:
+      height: 1.0
+    formation:
+      length: 1.2
+      coupling_gain: 4.0
+      abort_error: 0.5
+    payload:
+      tether_length: 0.45
+      pivot_height: 0.071
+    plan:
+      approach_height: 1.2
+      cruise_height: 1.25
+      hurdle_height: 0.25
+      hurdle_margin: 0.1
+      duration:
+        approach: 4.0
+        descend: 3.0
+        lift: 3.0
+        transport: 5.0
+        place: 3.0
+        retreat: 3.0
+    latch:
+      hover_offset: 0.23      # m from base_link down to the magnet, latch_pose in mikasa_gz.launch.xml
+      capture_radius: 0.10
+      settle_time: 0.5
+      hold_time: 0.5
+      timeout: 25.0
+    place:
+      clearance: 0.03
+      yaw_deg: 0.0
+      tolerance: 0.06
+      settle_time: 0.5
+      timeout: 15.0
+    release:
+      hold_time: 0.5
+    retreat:
+      rise: 0.6
+      distance: 0.8

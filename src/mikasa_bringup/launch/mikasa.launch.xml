@@ -1,0 +1,65 @@
+<launch>
+    <arg name="headless" default="false" description="run gazebo without its gui" />
+    <arg name="use_sitl" default="true" description="false if the two SITL instances run elsewhere" />
+    <arg name="sitl_dir" default="runs/sitl" description="SITL working directory" />
+    <arg name="ardupilot_dir" default="$(env ARDUPILOT_HOME ardupilot)" description="ArduPilot checkout with a built SITL" />
+    <arg name="use_viz" default="true" description="rviz with the drones, the beam and the plan" />
+
+    <arg name="config_dir" default="$(find-pkg-share mikasa_bringup)/config" />
+    <arg name="sim_param_dir" default="$(var config_dir)/sim" />
+    <arg name="ardu_param_dir" default="$(var config_dir)/sim/params" />
+    <arg name="mavros_param_dir" default="$(var config_dir)/mavros" />
+    <arg name="perception_param_dir" default="$(var config_dir)/perception" />
+    <arg name="marker_detector_file" default="marker_detector.yaml" />
+    <arg name="viz_param_dir" default="$(var config_dir)/viz" />
+    <arg name="scene_file" default="scene_markers.yaml" />
+    <arg name="drone_file" default="drone_markers.yaml" />
+    <arg name="setpoint_file" default="setpoint_markers.yaml" />
+    <arg name="rviz_file" default="mikasa.rviz" />
+
+    <group>
+        <include file="$(find-pkg-share mikasa_gz)/launch/mikasa_gz.launch.xml">
+            <arg name="headless" value="$(var headless)" />
+            <arg name="use_sitl" value="$(var use_sitl)" />
+            <arg name="sitl_dir" value="$(var sitl_dir)" />
+            <arg name="ardupilot_dir" value="$(var ardupilot_dir)" />
+            <arg name="param_dir" value="$(var sim_param_dir)" />
+            <arg name="ardu_param_dir" value="$(var ardu_param_dir)" />
+        </include>
+    </group>
+
+    <group>
+        <include file="$(find-pkg-share mikasa_bringup)/launch/drone.launch.xml">
+            <arg name="drone" value="uav_1" />
+            <arg name="sysid" value="1" />
+            <arg name="sim_url" value="tcp://127.0.0.1:5760" />
+            <arg name="mavros_param_dir" value="$(var mavros_param_dir)" />
+        </include>
+    </group>
+    <group>
+        <include file="$(find-pkg-share mikasa_bringup)/launch/drone.launch.xml">
+            <arg name="drone" value="uav_2" />
+            <arg name="sysid" value="2" />
+            <arg name="sim_url" value="tcp://127.0.0.1:5770" />
+            <arg name="mavros_param_dir" value="$(var mavros_param_dir)" />
+        </include>
+    </group>
+
+    <group>
+        <include file="$(find-pkg-share mikasa_perception)/launch/perception.launch.xml">
+            <arg name="param_dir" value="$(var perception_param_dir)" />
+            <arg name="marker_detector_file" value="$(var marker_detector_file)" />
+        </include>
+    </group>
+
+    <group if="$(var use_viz)">
+        <include file="$(find-pkg-share mikasa_viz)/launch/mikasa_viz.launch.xml">
+            <arg name="param_dir" value="$(var viz_param_dir)" />
+            <arg name="scene_file" value="$(var scene_file)" />
+            <arg name="drone_file" value="$(var drone_file)" />
+            <arg name="setpoint_file" value="$(var setpoint_file)" />
+            <arg name="rviz_dir" value="$(var viz_param_dir)" />
+            <arg name="rviz_file" value="$(var rviz_file)" />
+        </include>
+    </group>
+</launch>

@@ -1,0 +1,40 @@
+/**/marker_detector:
+  ros__parameters:
+    topics:
+      image: /sensing/overhead/image_raw
+      camera_info: /sensing/overhead/camera_info
+      debug_image: /perception/debug_image
+    frames:
+      map: map
+    # camera link pose in map, gz convention (x forward); must match the world file
+    camera:
+      position: [0.0, -3.2, 3.6]
+      rpy: [0.0, 0.85, 1.5708]
+    detection:
+      min_pixels: 20
+      blur: 3
+    debug:
+      publish: true
+    targets: ["eyelet_1", "eyelet_2", "pad_blue", "pad_red"]
+    eyelet_1:
+      color: green
+      plane_height: 0.06
+      topic: /perception/payload/eyelet_1
+    eyelet_2:
+      color: magenta
+      plane_height: 0.06
+      topic: /perception/payload/eyelet_2
+    pad_blue:
+      color: blue
+      plane_height: 0.006
+      topic: /perception/pad/blue
+    pad_red:
+      color: red
+      plane_height: 0.006
+      topic: /perception/pad/red
+    # groups of [h_lo, s_lo, v_lo, h_hi, s_hi, v_hi], OpenCV hue 0..179
+    hsv:
+      green: [45, 120, 70, 80, 255, 255]
+      magenta: [140, 120, 70, 165, 255, 255]
+      blue: [105, 120, 60, 130, 255, 255]
+      red: [0, 140, 70, 6, 255, 255, 174, 140, 70, 179, 255, 255]

@@ -1,0 +1,15 @@
+<launch>
+    <!-- not sim_vehicle.py: it kills every arducopter by name when instance 0 starts, and both drones would share one eeprom.bin -->
+    <arg name="instance" default="0" description="Instance ID (0, 1...)" />
+    <arg name="ardupilot_dir" default="$(env ARDUPILOT_HOME ardupilot)" description="ArduPilot checkout with a built SITL" />
+    <arg name="sitl_dir" default="runs/sitl" description="working directory, one folder per drone inside" />
+    <arg name="ardu_param_dir" default="$(find-pkg-share mikasa_gz)/params" description="directory of the ardupilot .parm files" />
+    <arg name="param_file" default="gz_uav_$(eval '$(var instance) + 1')_gps.parm" />
+
+    <executable
+        name="sitl_$(var instance)"
+        cmd="$(find-pkg-prefix mikasa_gz)/lib/mikasa_gz/run_sitl.sh
+            $(var sitl_dir)/uav_$(eval '$(var instance) + 1') $(var ardupilot_dir) $(var ardu_param_dir)/$(var param_file)
+            -w --model JSON --speedup 1 --slave 0 -I$(var instance) --sim-address=127.0.0.1"
+        output="screen" />
+</launch>

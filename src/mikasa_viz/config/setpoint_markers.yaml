@@ -1,0 +1,14 @@
+/**/setpoint_markers:
+  ros__parameters:
+    drones: [uav_1, uav_2]
+    colors: [1.0, 0.35, 0.0, 0.0, 0.8, 1.0]
+    topics:
+      pose_setpoint: control/pose_setpoint
+      velocity_setpoint: control/velocity_setpoint
+      odom: ground_truth/odom
+    lifetime: 1.0
+    pose:
+      sphere_size: 0.1
+      arrow_length: 0.4
+    velocity:
+      scale: 0.5

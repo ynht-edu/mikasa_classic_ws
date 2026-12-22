@@ -1,0 +1,33 @@
+/**/bridge:
+  ros__parameters:
+    setpoint:
+      pose_topic: control/pose_setpoint
+      velocity_topic: control/velocity_setpoint
+      output_topic: mavros/setpoint_raw/local
+      rate: 20.0
+      timeout: 0.5
+      stop_on_timeout: true
+    command:
+      takeoff_service: control/takeoff
+      default_takeoff_height: 1.5
+      land_service: control/land
+      land_mode: LAND
+      hold_service: control/hold
+      hold_mode: BRAKE
+      guided_service: control/guided
+      guided_mode: GUIDED
+      arm_service: control/arm
+      disarm_service: control/disarm
+    stream:
+      message_ids: [32, 30]   # LOCAL_POSITION_NED, ATTITUDE
+      rates: [50.0, 50.0]
+    state:
+      armed_topic: vehicle/armed
+      mode_topic: vehicle/mode
+    mavros:
+      state_topic: mavros/state
+      local_pose_topic: mavros/local_position/pose
+      set_mode_service: mavros/set_mode
+      arming_service: mavros/cmd/arming
+      takeoff_service: mavros/cmd/takeoff
+      message_interval_service: mavros/set_message_interval

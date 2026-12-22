@@ -1,0 +1,23 @@
+/**/drone_markers:
+  ros__parameters:
+    drones: [uav_1, uav_2]
+    odom:
+      topic: ground_truth/odom
+    colors: [1.0, 0.35, 0.0, 0.0, 0.8, 1.0]
+    label: ""
+    alpha: 1.0
+    max_rate: 20.0
+    trail:
+      length: 600
+      step: 0.05
+      color_by_speed: true
+      speed_min: 0.0
+      speed_max: 2.5
+    mesh:
+      dir: package://mikasa_gz/models/iris_with_standoffs/meshes
+      body: iris.dae
+      prop_cw: iris_prop_cw.dae
+      prop_ccw: iris_prop_ccw.dae
+    rotors:
+      position: [0.13, -0.22, 0.023, -0.13, 0.2, 0.023, 0.13, 0.22, 0.023, -0.13, -0.2, 0.023]
+      ccw: [true, true, false, false]

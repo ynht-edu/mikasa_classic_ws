@@ -1,0 +1,3 @@
+mount:
+  child_frame: payload_latch_link
+static_transforms: []

@@ -1,0 +1,10 @@
+<launch>
+    <arg name="param_dir" default="$(find-pkg-share mikasa_perception)/config" />
+    <arg name="marker_detector_file" default="marker_detector.yaml" />
+    <arg name="use_sim_time" default="true" />
+
+    <node pkg="mikasa_perception" exec="marker_detector_node" name="marker_detector" namespace="perception" output="screen">
+        <param from="$(var param_dir)/$(var marker_detector_file)" />
+        <param name="use_sim_time" value="$(var use_sim_time)" />
+    </node>
+</launch>

@@ -1,0 +1,10 @@
+build:
+  base-paths:
+    - src
+  cmake-args:
+    - -DCMAKE_BUILD_TYPE=Release
+    - -Wno-dev
+  symlink-install: true
+test:
+  base-paths:
+    - src

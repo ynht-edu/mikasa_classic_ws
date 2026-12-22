@@ -1,0 +1,29 @@
+<launch>
+    <arg name="instance" default="0" description="Instance ID, same as the sitl instance" />
+    <arg name="vehicle_name" default="uav_$(eval '$(var instance) + 1')" description="gazebo model name, namespace and frame prefix" />
+    <arg name="latch_model" default="payload_latch_$(eval '$(var instance) + 1')" />
+    <arg name="latch_pose" default="0,0,-0.23,0,0,0" description="magnet x,y,z,roll,pitch,yaw in the vehicle frame" />
+    <arg name="param_dir" default="$(find-pkg-share mikasa_gz)/config" />
+    <arg name="spawn_file" default="spawn_vehicle.yaml" />
+    <arg name="latch_tf_file" default="payload_latch_tf.yaml" />
+    <arg name="vehicle_tf_file" default="iris_tf.yaml" />
+    <arg name="template_file" default="$(find-pkg-share mikasa_gz)/templates/iris_with_latch.sdf.xacro" />
+    <let name="fdm_port" value="$(eval '9002 + 10 * $(var instance)')" />
+    <let name="vehicle_sdf" value="$(command 'xacro $(var template_file) vehicle_name:=$(var vehicle_name) latch_model:=$(var latch_model) latch_pose:=$(var latch_pose) fdm_port:=$(var fdm_port) topic_prefix:=$(var vehicle_name)')" />
+
+    <node pkg="ros_gz_sim" exec="create" name="spawn_$(var vehicle_name)" output="screen">
+        <param from="$(var param_dir)/$(var spawn_file)" />
+        <param name="string" value="$(var vehicle_sdf)" type="str" />
+    </node>
+
+    <node pkg="mikasa_gz" exec="static_tf_broadcaster" name="latch_tf" namespace="$(var vehicle_name)" output="screen">
+        <param name="config_file" value="$(var param_dir)/$(var latch_tf_file)" />
+        <param name="frame.prefix" value="$(var vehicle_name)/" />
+        <param name="frame.base" value="base_link" />
+        <param name="mount.pose" value="$(var latch_pose)" type="str" />
+    </node>
+    <node pkg="mikasa_gz" exec="static_tf_broadcaster" name="vehicle_tf" namespace="$(var vehicle_name)" output="screen">
+        <param name="config_file" value="$(var param_dir)/$(var vehicle_tf_file)" />
+        <param name="frame.prefix" value="$(var vehicle_name)/" />
+    </node>
+</launch>

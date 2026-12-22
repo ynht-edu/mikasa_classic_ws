@@ -1,0 +1,38 @@
+<launch>
+    <arg name="beam_offset_lat" default="0.0" description="beam start offset along y, m" />
+    <arg name="beam_yaw_deg" default="0.0" description="beam start yaw, deg" />
+    <arg name="pad_switch" default="false" description="change the prompt to the other pad during transport" />
+    <arg name="use_eval" default="true" description="judge the run from ground truth" />
+    <arg name="eval_dir" default="" description="folder for result.yaml and ground_truth.csv" />
+
+    <arg name="config_dir" default="$(find-pkg-share mikasa_bringup)/config" />
+    <arg name="planning_param_dir" default="$(var config_dir)/planning" />
+    <arg name="mission_param_dir" default="$(var config_dir)/mission" />
+    <arg name="eval_param_dir" default="$(var config_dir)/eval" />
+    <arg name="transport_file" default="transport.yaml" />
+    <arg name="scenario_file" default="scenario.yaml" />
+    <arg name="transport_eval_file" default="transport_eval.yaml" />
+
+    <group>
+        <include file="$(find-pkg-share mikasa_transport)/launch/transport.launch.xml">
+            <arg name="param_dir" value="$(var planning_param_dir)" />
+            <arg name="transport_file" value="$(var transport_file)" />
+        </include>
+    </group>
+    <group>
+        <include file="$(find-pkg-share mikasa_transport)/launch/scenario.launch.xml">
+            <arg name="param_dir" value="$(var mission_param_dir)" />
+            <arg name="scenario_file" value="$(var scenario_file)" />
+            <arg name="beam_offset_lat" value="$(var beam_offset_lat)" />
+            <arg name="beam_yaw_deg" value="$(var beam_yaw_deg)" />
+            <arg name="pad_switch" value="$(var pad_switch)" />
+        </include>
+    </group>
+    <group if="$(var use_eval)">
+        <include file="$(find-pkg-share mikasa_eval)/launch/transport_eval.launch.xml">
+            <arg name="param_dir" value="$(var eval_param_dir)" />
+            <arg name="transport_eval_file" value="$(var transport_eval_file)" />
+            <arg name="output_dir" value="$(var eval_dir)" />
+        </include>
+    </group>
+</launch>

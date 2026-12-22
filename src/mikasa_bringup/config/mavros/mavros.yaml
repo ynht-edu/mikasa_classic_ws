@@ -1,0 +1,100 @@
+/**:
+  ros__parameters:
+    tgt_system: 1
+    system_id: 255
+
+/**/sys:
+  ros__parameters:
+    min_voltage: [0.0]    # overrides [10.0] from apm_config.yaml
+
+/**/time:
+  ros__parameters:
+    timesync_rate: 0.0
+
+/uav_1/mavros:
+  ros__parameters:
+    map_frame_id: map
+    odom_frame_id: uav_1/odom
+    base_link_frame_id: uav_1/base_link
+
+/uav_1/**/local_position:
+  ros__parameters:
+    frame_id: uav_1/odom
+    tf.send: true
+    tf.frame_id: uav_1/odom
+    tf.child_frame_id: uav_1/base_link
+
+/uav_1/**/global_position:
+  ros__parameters:
+    child_frame_id: uav_1/base_link
+    tf.child_frame_id: uav_1/base_link
+
+/uav_1/**/imu:
+  ros__parameters:
+    frame_id: uav_1/base_link
+
+/uav_1/**/vibration:
+  ros__parameters:
+    frame_id: uav_1/base_link
+
+/uav_1/**/odometry:
+  ros__parameters:
+    fcu.odom_parent_id_des: uav_1/odom
+    fcu.odom_child_id_des: uav_1/base_link
+
+/uav_1/**/distance_sensor:
+  ros__parameters:
+    config: |
+      rangefinder_pub:
+        id: 0
+        frame_id: "uav_1/rangefinder_link"
+        field_of_view: 0.0
+        send_tf: false
+      rangefinder_sub:
+        subscriber: true
+        id: 1
+        orientation: PITCH_270
+
+/uav_2/mavros:
+  ros__parameters:
+    map_frame_id: map
+    odom_frame_id: uav_2/odom
+    base_link_frame_id: uav_2/base_link
+
+/uav_2/**/local_position:
+  ros__parameters:
+    frame_id: uav_2/odom
+    tf.send: true
+    tf.frame_id: uav_2/odom
+    tf.child_frame_id: uav_2/base_link
+
+/uav_2/**/global_position:
+  ros__parameters:
+    child_frame_id: uav_2/base_link
+    tf.child_frame_id: uav_2/base_link
+
+/uav_2/**/imu:
+  ros__parameters:
+    frame_id: uav_2/base_link
+
+/uav_2/**/vibration:
+  ros__parameters:
+    frame_id: uav_2/base_link
+
+/uav_2/**/odometry:
+  ros__parameters:
+    fcu.odom_parent_id_des: uav_2/odom
+    fcu.odom_child_id_des: uav_2/base_link
+
+/uav_2/**/distance_sensor:
+  ros__parameters:
+    config: |
+      rangefinder_pub:
+        id: 0
+        frame_id: "uav_2/rangefinder_link"
+        field_of_view: 0.0
+        send_tf: false
+      rangefinder_sub:
+        subscriber: true
+        id: 1
+        orientation: PITCH_270

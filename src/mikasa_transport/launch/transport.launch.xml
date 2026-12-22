@@ -1,0 +1,10 @@
+<launch>
+    <arg name="param_dir" default="$(find-pkg-share mikasa_transport)/config" />
+    <arg name="transport_file" default="transport.yaml" />
+    <arg name="use_sim_time" default="true" />
+
+    <node pkg="mikasa_transport" exec="transport_node" name="transport" namespace="planning" output="screen">
+        <param from="$(var param_dir)/$(var transport_file)" />
+        <param name="use_sim_time" value="$(var use_sim_time)" />
+    </node>
+</launch>

@@ -1,0 +1,16 @@
+<launch>
+    <arg name="param_dir" default="$(find-pkg-share mikasa_transport)/config" />
+    <arg name="scenario_file" default="scenario.yaml" />
+    <arg name="beam_offset_lat" default="0.0" description="beam start offset along y, m" />
+    <arg name="beam_yaw_deg" default="0.0" description="beam start yaw, deg" />
+    <arg name="pad_switch" default="false" description="change the prompt to the other pad during transport" />
+    <arg name="use_sim_time" default="true" />
+
+    <node pkg="mikasa_transport" exec="scenario_node" name="scenario" namespace="mission" output="screen">
+        <param from="$(var param_dir)/$(var scenario_file)" />
+        <param name="beam.offset_lat" value="$(var beam_offset_lat)" />
+        <param name="beam.yaw_deg" value="$(var beam_yaw_deg)" />
+        <param name="prompt.switch.enabled" value="$(var pad_switch)" />
+        <param name="use_sim_time" value="$(var use_sim_time)" />
+    </node>
+</launch>

@@ -1,0 +1,22 @@
+<launch>
+    <arg name="headless" default="false" description="run the gazebo server only, camera still renders" />
+    <arg name="gz_ip" default="127.0.0.1" description="interface address gazebo transport uses" />
+    <arg name="world_dir" default="$(find-pkg-share mikasa_gz)/worlds" />
+    <arg name="world_file" default="mikasa_transport.sdf" />
+    <arg name="param_dir" default="$(find-pkg-share mikasa_gz)/config" />
+    <arg name="bridge_file" default="bridge.yaml" />
+
+    <!-- a vpn interface can swallow the gazebo discovery multicast, everything here is local anyway -->
+    <set_env name="GZ_IP" value="$(var gz_ip)" />
+    <set_env name="GZ_SIM_RESOURCE_PATH" value="$(find-pkg-share mikasa_gz)/models" />
+    <set_env name="GZ_SIM_SYSTEM_PLUGIN_PATH" value="$(find-pkg-prefix mikasa_gz)/lib/mikasa_gz" />
+
+    <executable name="gazebo" cmd="gz sim -v2 -r $(var world_dir)/$(var world_file)"
+                output="screen" unless="$(var headless)" />
+    <executable name="gazebo" cmd="gz sim -v2 -r -s --headless-rendering $(var world_dir)/$(var world_file)"
+                output="screen" if="$(var headless)" />
+
+    <node pkg="ros_gz_bridge" exec="parameter_bridge" name="gz_bridge" output="screen">
+        <param name="config_file" value="$(var param_dir)/$(var bridge_file)" />
+    </node>
+</launch>

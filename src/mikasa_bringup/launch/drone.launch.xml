@@ -1,0 +1,22 @@
+<launch>
+    <!-- one drone: mavros, the control/ and vehicle/ bridge, and its start pose -->
+    <arg name="drone" default="uav_1" />
+    <arg name="sysid" default="1" />
+    <arg name="sim_url" default="tcp://127.0.0.1:5760" />
+    <arg name="mavros_param_dir" default="$(find-pkg-share mikasa_bringup)/config/mavros" />
+
+    <push_ros_namespace namespace="$(var drone)" />
+    <include file="$(find-pkg-share mikasa_mavros)/launch/mavros_ap.launch.xml">
+        <arg name="use_sim" value="true" />
+        <arg name="param_dir" value="$(var mavros_param_dir)" />
+        <arg name="sim_url" value="$(var sim_url)" />
+        <arg name="tgt_system" value="$(var sysid)" />
+    </include>
+    <include file="$(find-pkg-share mikasa_mavros)/launch/bridge.launch.xml">
+        <arg name="use_sim" value="true" />
+        <arg name="param_dir" value="$(var mavros_param_dir)" />
+    </include>
+    <!-- the gazebo plugin feeds world positions to SITL, so the local origin is the map origin -->
+    <node pkg="tf2_ros" exec="static_transform_publisher" name="start_pose_tf"
+          args="--frame-id map --child-frame-id $(var drone)/odom" />
+</launch>
