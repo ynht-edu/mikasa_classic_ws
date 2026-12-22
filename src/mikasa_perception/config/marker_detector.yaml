@@ -4,6 +4,7 @@
       image: /sensing/overhead/image_raw
       camera_info: /sensing/overhead/camera_info
       debug_image: /perception/debug_image
+      phase: /planning/phase
     frames:
       map: map
     # camera link pose in map, gz convention (x forward); must match the world file
@@ -15,6 +16,7 @@
       blur: 3
     debug:
       publish: true
+      lock_phase: descend     # phase in which the planner fixes the positions, only drawn
     targets: ["eyelet_1", "eyelet_2", "pad_blue", "pad_red"]
     eyelet_1:
       color: green

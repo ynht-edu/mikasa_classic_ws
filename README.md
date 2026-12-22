@@ -1,6 +1,10 @@
 # mikasa_ws
 
+![Two drones carrying a beam over the hurdle towards the pads](docs/media/banner.jpg)
+
 Two simulated ArduPilot drones pick up a beam on tethers, carry it over a hurdle and place it on the pad named in a text prompt. It runs on ROS 2, Gazebo, ArduCopter SITL and MAVROS.
+
+Flights and results: [docs/experiments.md](docs/experiments.md)
 
 ## Setup
 
@@ -93,6 +97,7 @@ ros2 run mikasa_bringup fly.sh runs/test
 | -------------------------------------------------------------- | ---------------------------- | --------- |
 | `/sensing/overhead/image_raw`                                  | `sensor_msgs/Image`          | in        |
 | `/sensing/overhead/camera_info`                                | `sensor_msgs/CameraInfo`     | in        |
+| `/planning/phase` (only for the debug image)                   | `std_msgs/String`            | in        |
 | `/perception/payload/eyelet_1`, `/perception/payload/eyelet_2` | `geometry_msgs/PointStamped` | out       |
 | `/perception/pad/blue`, `/perception/pad/red`                  | `geometry_msgs/PointStamped` | out       |
 | `/perception/debug_image`                                      | `sensor_msgs/Image`          | out       |
