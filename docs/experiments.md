@@ -2,7 +2,11 @@
 
 Each case is one simulated flight, shown in three views at 2x speed. All three passed the judge, which measures from simulator ground truth.
 
-In the overhead camera view, yellow is the live detection and cyan marks the positions locked just before the descent. The planner uses only the locked ones, because the live detections drift once the beam is lifted or a drone or the beam covers a marker.
+- **Gazebo:** the simulated scene.
+- **RViz:** what the system knows, with the planned paths, the flown trails, the current phase and the target pad.
+- **Perception:** the fixed camera above the scene, with the detected beam ends and pads drawn on it.
+
+Positions are locked just before the descent and the planner uses only the locked ones, because the live detections drift once the beam is lifted or a drone or the beam covers a marker.
 
 ## Nominal
 
@@ -16,7 +20,11 @@ ros2 launch mikasa_bringup demo.launch.xml
 | ------ | ---- |
 | ![Nominal, Gazebo](media/nominal_gazebo.gif) | ![Nominal, RViz](media/nominal_rviz.gif) |
 
+**Perception: overhead camera**
+
 ![Nominal, overhead camera with detections](media/nominal_perception.gif)
+
+*Yellow: beam ends (`eyelet_1`, `eyelet_2`) and pads detected now. Cyan circles: positions locked for the planner.*
 
 | Measure | Result | Limit |
 | ------- | ------ | ----- |
@@ -39,7 +47,11 @@ ros2 launch mikasa_bringup demo.launch.xml beam_offset_lat:=0.2 beam_yaw_deg:=15
 | ------ | ---- |
 | ![Beam offset, Gazebo](media/offset_gazebo.gif) | ![Beam offset, RViz](media/offset_rviz.gif) |
 
+**Perception: overhead camera**
+
 ![Beam offset, overhead camera with detections](media/offset_perception.gif)
+
+*Yellow: beam ends (`eyelet_1`, `eyelet_2`) and pads detected now. Cyan circles: positions locked for the planner.*
 
 | Measure | Result | Limit |
 | ------- | ------ | ----- |
@@ -62,7 +74,11 @@ ros2 launch mikasa_bringup demo.launch.xml pad_switch:=true
 | ------ | ---- |
 | ![Pad switch, Gazebo](media/pad_switch_gazebo.gif) | ![Pad switch, RViz](media/pad_switch_rviz.gif) |
 
+**Perception: overhead camera**
+
 ![Pad switch, overhead camera with detections](media/pad_switch_perception.gif)
+
+*Yellow: beam ends (`eyelet_1`, `eyelet_2`) and pads detected now. Cyan circles: positions locked for the planner.*
 
 | Measure | Result | Limit |
 | ------- | ------ | ----- |

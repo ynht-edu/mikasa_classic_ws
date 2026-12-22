@@ -19,7 +19,7 @@ source install/setup.bash
 export ARDUPILOT_HOME=/path/to/ardupilot
 ```
 
-SITL runs `$ARDUPILOT_HOME/build/sitl/bin/arducopter`.
+In zsh, source `setup.zsh` instead of `setup.bash`. SITL runs `$ARDUPILOT_HOME/build/sitl/bin/arducopter`.
 
 ## Usage
 
