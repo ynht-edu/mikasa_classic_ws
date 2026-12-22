@@ -53,6 +53,7 @@ private:
   int min_pixels_{20};
   int blur_size_{3};
   bool publish_debug_{false};
+  int debug_scale_{1};
   std::string phase_;
   std::string lock_phase_;
   std::map<std::string, cv::Point2d> last_pixels_;

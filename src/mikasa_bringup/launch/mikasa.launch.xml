@@ -3,6 +3,7 @@
     <arg name="use_sitl" default="true" description="false if the two SITL instances run elsewhere" />
     <arg name="sitl_dir" default="runs/sitl" description="SITL working directory" />
     <arg name="ardupilot_dir" default="$(env ARDUPILOT_HOME ardupilot)" description="ArduPilot checkout with a built SITL" />
+    <arg name="beam_mass" default="0.4" description="beam mass, kg" />
     <arg name="use_viz" default="true" description="rviz with the drones, the beam and the plan" />
 
     <arg name="config_dir" default="$(find-pkg-share mikasa_bringup)/config" />
@@ -23,6 +24,7 @@
             <arg name="use_sitl" value="$(var use_sitl)" />
             <arg name="sitl_dir" value="$(var sitl_dir)" />
             <arg name="ardupilot_dir" value="$(var ardupilot_dir)" />
+            <arg name="beam_mass" value="$(var beam_mass)" />
             <arg name="param_dir" value="$(var sim_param_dir)" />
             <arg name="ardu_param_dir" value="$(var ardu_param_dir)" />
         </include>

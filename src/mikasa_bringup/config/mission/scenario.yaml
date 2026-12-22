@@ -6,14 +6,13 @@
       latch_state: payload/latch_state
       prompt: /mission/prompt
       ready: /mission/ready
-      phase: /planning/phase
     world:
       set_pose_service: /world/mikasa_transport/set_pose
     startup:
       settle_time: 3.0
     beam:
       model: mikasa_beam
-      nominal: [-1.2, 0.0, 0.029]
+      nominal: [-0.8, 0.0, 0.029]
       offset_lat: 0.0
       yaw_deg: 0.0
     prompt:
@@ -21,4 +20,4 @@
       switch:
         enabled: false
         text: "Pick up the beam and place it on the red pad"
-        delay: 3.0
+        delay: 3.0             # s after both drones latched

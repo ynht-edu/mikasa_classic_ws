@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <stdexcept>
 
 namespace mikasa_viz
 {
@@ -52,6 +53,12 @@ DroneMarkers::DroneMarkers(const rclcpp::NodeOptions & options)
   body_mesh_ = mesh_dir + "/" + declare_parameter<std::string>("mesh.body", "iris.dae");
   prop_cw_mesh_ = mesh_dir + "/" + declare_parameter<std::string>("mesh.prop_cw", "iris_prop_cw.dae");
   prop_ccw_mesh_ = mesh_dir + "/" + declare_parameter<std::string>("mesh.prop_ccw", "iris_prop_ccw.dae");
+
+  body_scale_ = declare_parameter<std::vector<double>>("mesh.body_scale", {1.0, 1.0, 1.0});
+  prop_scale_ = declare_parameter<double>("mesh.prop_scale", 1.0);
+  if (body_scale_.size() != 3) {
+    throw std::runtime_error("mesh.body_scale must be [x, y, z]");
+  }
 
   const auto rotor_xyz = declare_parameter<std::vector<double>>(
     "rotors.position",
@@ -138,6 +145,9 @@ void DroneMarkers::odom_cb(size_t index, const nav_msgs::msg::Odometry::ConstSha
   body.header.stamp = msg->header.stamp;
   body.pose = pose;
   body.mesh_resource = body_mesh_;
+  body.scale.x = body_scale_[0];
+  body.scale.y = body_scale_[1];
+  body.scale.z = body_scale_[2];
   body.color.r = d.color[0];
   body.color.g = d.color[1];
   body.color.b = d.color[2];
@@ -151,6 +161,7 @@ void DroneMarkers::odom_cb(size_t index, const nav_msgs::msg::Odometry::ConstSha
     prop.pose.position = rotate(pose, r.x, r.y, r.z);
     prop.pose.orientation = pose.orientation;
     prop.mesh_resource = r.ccw ? prop_ccw_mesh_ : prop_cw_mesh_;
+    prop.scale.x = prop.scale.y = prop.scale.z = prop_scale_;
     prop.color.r = prop.color.g = prop.color.b = 0.15f;
     prop.color.a = d.color[3];
     out.markers.push_back(prop);

@@ -1,12 +1,13 @@
 <launch>
     <arg name="headless" default="false" description="run the gazebo server only" />
     <arg name="use_sitl" default="true" description="start one ardupilot SITL per drone" />
-    <arg name="world_file" default="mikasa_transport.sdf" />
+    <arg name="world_file" default="mikasa_transport.sdf.xacro" />
+    <arg name="beam_mass" default="0.4" description="beam mass, kg" />
     <arg name="param_dir" default="$(find-pkg-share mikasa_gz)/config" />
     <arg name="bridge_file" default="bridge.yaml" />
     <arg name="spawn_file" default="spawn_vehicle.yaml" />
     <arg name="latch_tf_file" default="payload_latch_tf.yaml" />
-    <arg name="latch_pose" default="0,0,-0.23,0,0,0" description="magnet x,y,z,roll,pitch,yaw in the vehicle frame" />
+    <arg name="latch_pose" default="0,0,-0.025,0,0,0" description="magnet x,y,z,roll,pitch,yaw in the vehicle frame" />
     <arg name="ardu_param_dir" default="$(find-pkg-share mikasa_gz)/params" />
     <arg name="sitl_dir" default="runs/sitl" />
     <arg name="ardupilot_dir" default="$(env ARDUPILOT_HOME ardupilot)" description="ArduPilot checkout with a built SITL" />
@@ -14,6 +15,7 @@
     <include file="$(find-pkg-share mikasa_gz)/launch/gazebo.launch.xml">
         <arg name="headless" value="$(var headless)" />
         <arg name="world_file" value="$(var world_file)" />
+        <arg name="beam_mass" value="$(var beam_mass)" />
         <arg name="param_dir" value="$(var param_dir)" />
         <arg name="bridge_file" value="$(var bridge_file)" />
     </include>

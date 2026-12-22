@@ -1,5 +1,6 @@
 <?xml version='1.0'?>
 <sdf version='1.9'>
+  <!-- iris shrunk to the 0.80 kg drone of the report: arm 0.15 m, inertia (3.15, 3.15, 6.03)e-3 with the rotors -->
   <model name='iris_with_standoffs'>
     <pose>0 0 0 0 0 0</pose>
     <link name='base_link'>
@@ -9,21 +10,21 @@
       </velocity_decay>
       <inertial>
         <pose>0 0 0 0 0 0</pose>
-        <mass>1.5</mass>
+        <mass>0.734</mass>
         <inertia>
-          <ixx>0.008</ixx>
+          <ixx>0.00255</ixx>
           <ixy>0</ixy>
           <ixz>0</ixz>
-          <iyy>0.015</iyy>
+          <iyy>0.00255</iyy>
           <iyz>0</iyz>
-          <izz>0.017</izz>
+          <izz>0.00486</izz>
         </inertia>
       </inertial>
       <collision name='base_collision'>
-        <pose>0 0 -0.08 0 0 0</pose>
+        <pose>0 0 -0.035 0 0 0</pose>
         <geometry>
           <box>
-            <size>0.47 0.47 0.23</size>
+            <size>0.26 0.26 0.13</size>
           </box>
         </geometry>
         <surface>
@@ -44,6 +45,7 @@
       <visual name='base_visual'>
         <geometry>
           <mesh>
+            <scale>0.816 0.505 0.6</scale>
             <uri>model://iris_with_standoffs/meshes/iris.dae</uri>
           </mesh>
         </geometry>
@@ -61,11 +63,11 @@
       </visual>
 
       <visual name='front_left_leg_visual'>
-        <pose>0.123 0.22 -0.11 0 0 0</pose>
+        <pose>0.1 0.106 -0.0625 0 0 0</pose>
         <geometry>
           <cylinder>
             <radius>0.005</radius>
-            <length>0.17</length>
+            <length>0.075</length>
           </cylinder>
         </geometry>
         <material>
@@ -81,11 +83,11 @@
         </material>
       </visual>
       <visual name='front_right_leg_visual'>
-        <pose>0.123 -0.22 -0.11 0 0 0</pose>
+        <pose>0.1 -0.106 -0.0625 0 0 0</pose>
         <geometry>
           <cylinder>
             <radius>0.005</radius>
-            <length>0.17</length>
+            <length>0.075</length>
           </cylinder>
         </geometry>
         <material>
@@ -101,11 +103,11 @@
         </material>
       </visual>
       <visual name='rear_left_leg_visual'>
-        <pose>-0.140 0.21 -0.11 0 0 0</pose>
+        <pose>-0.106 0.106 -0.0625 0 0 0</pose>
         <geometry>
           <cylinder>
             <radius>0.005</radius>
-            <length>0.17</length>
+            <length>0.075</length>
           </cylinder>
         </geometry>
         <material>
@@ -121,11 +123,11 @@
         </material>
       </visual>
       <visual name='rear_right_leg_visual'>
-        <pose>-0.140 -0.21 -0.11 0 0 0</pose>
+        <pose>-0.106 -0.106 -0.0625 0 0 0</pose>
         <geometry>
           <cylinder>
             <radius>0.005</radius>
-            <length>0.17</length>
+            <length>0.075</length>
           </cylinder>
         </geometry>
         <material>
@@ -144,7 +146,7 @@
     <link name='imu_link'>
       <inertial>
         <pose>0 0 0 0 0 0</pose>
-        <mass>0.15</mass>
+        <mass>0.02</mass>
         <inertia>
           <ixx>0.00001</ixx>
           <ixy>0</ixy>
@@ -177,17 +179,17 @@
       </axis>
     </joint>
     <link name='rotor_0'>
-      <pose>0.13 -0.22 0.023 0 0 0</pose>
+      <pose>0.10607 -0.10607 0.025 0 0 0</pose>
       <inertial>
         <pose>0 0 0 0 0 0</pose>
-        <mass>0.025</mass>
+        <mass>0.01</mass>
         <inertia>
-          <ixx>9.75e-06</ixx>
+          <ixx>3.9e-06</ixx>
           <ixy>0</ixy>
           <ixz>0</ixz>
-          <iyy>0.000166704</iyy>
+          <iyy>6.67e-05</iyy>
           <iyz>0</iyz>
-          <izz>0.000167604</izz>
+          <izz>6.7e-05</izz>
         </inertia>
       </inertial>
       <collision name='rotor_0_collision'>
@@ -195,7 +197,7 @@
         <geometry>
           <cylinder>
             <length>0.005</length>
-            <radius>0.1</radius>
+            <radius>0.06</radius>
           </cylinder>
         </geometry>
         <surface>
@@ -211,13 +213,13 @@
         <pose>0 0 0 0 0 0</pose>
         <geometry>
           <mesh>
-            <scale>1 1 1</scale>
+            <scale>0.5 0.5 0.5</scale>
             <uri>model://iris_with_standoffs/meshes/iris_prop_ccw.dae</uri>
           </mesh>
         </geometry>
         <material>
-          <ambient>0 0 1</ambient>
-          <diffuse>0 0 1</diffuse>
+          <ambient>0.25 0.25 0.28</ambient>
+          <diffuse>0.25 0.25 0.28</diffuse>
           <specular>1 1 1 1</specular>
           <pbr>
             <metal>
@@ -241,7 +243,7 @@
           <upper>1e+16</upper>
         </limit>
         <dynamics>
-          <damping>0.004</damping>
+          <damping>0.0016</damping>
         </dynamics>
       </axis>
       <physics>
@@ -251,17 +253,17 @@
       </physics>
     </joint>
     <link name='rotor_1'>
-      <pose>-0.13 0.2 0.023 0 0 0</pose>
+      <pose>-0.10607 0.10607 0.025 0 0 0</pose>
       <inertial>
         <pose>0 0 0 0 0 0</pose>
-        <mass>0.025</mass>
+        <mass>0.01</mass>
         <inertia>
-          <ixx>9.75e-06</ixx>
+          <ixx>3.9e-06</ixx>
           <ixy>0</ixy>
           <ixz>0</ixz>
-          <iyy>0.000166704</iyy>
+          <iyy>6.67e-05</iyy>
           <iyz>0</iyz>
-          <izz>0.000167604</izz>
+          <izz>6.7e-05</izz>
         </inertia>
       </inertial>
       <collision name='rotor_1_collision'>
@@ -269,7 +271,7 @@
         <geometry>
           <cylinder>
             <length>0.005</length>
-            <radius>0.1</radius>
+            <radius>0.06</radius>
           </cylinder>
         </geometry>
         <surface>
@@ -285,13 +287,13 @@
         <pose>0 0 0 0 0 0</pose>
         <geometry>
           <mesh>
-            <scale>1 1 1</scale>
+            <scale>0.5 0.5 0.5</scale>
             <uri>model://iris_with_standoffs/meshes/iris_prop_ccw.dae</uri>
           </mesh>
         </geometry>
         <material>
-          <ambient>0 0 1 1</ambient>
-          <diffuse>0 0 1 1</diffuse>
+          <ambient>0.25 0.25 0.28</ambient>
+          <diffuse>0.25 0.25 0.28</diffuse>
           <specular>1 1 1 1</specular>
           <pbr>
             <metal>
@@ -315,7 +317,7 @@
           <upper>1e+16</upper>
         </limit>
         <dynamics>
-          <damping>0.004</damping>
+          <damping>0.0016</damping>
         </dynamics>
       </axis>
       <physics>
@@ -325,17 +327,17 @@
       </physics>
     </joint>
     <link name='rotor_2'>
-      <pose>0.13 0.22 0.023 0 0 0</pose>
+      <pose>0.10607 0.10607 0.025 0 0 0</pose>
       <inertial>
         <pose>0 0 0 0 0 0</pose>
-        <mass>0.025</mass>
+        <mass>0.01</mass>
         <inertia>
-          <ixx>9.75e-06</ixx>
+          <ixx>3.9e-06</ixx>
           <ixy>0</ixy>
           <ixz>0</ixz>
-          <iyy>0.000166704</iyy>
+          <iyy>6.67e-05</iyy>
           <iyz>0</iyz>
-          <izz>0.000167604</izz>
+          <izz>6.7e-05</izz>
         </inertia>
       </inertial>
       <collision name='rotor_2_collision'>
@@ -343,7 +345,7 @@
         <geometry>
           <cylinder>
             <length>0.005</length>
-            <radius>0.1</radius>
+            <radius>0.06</radius>
           </cylinder>
         </geometry>
         <surface>
@@ -359,13 +361,13 @@
         <pose>0 0 0 0 0 0</pose>
         <geometry>
           <mesh>
-            <scale>1 1 1</scale>
+            <scale>0.5 0.5 0.5</scale>
             <uri>model://iris_with_standoffs/meshes/iris_prop_cw.dae</uri>
           </mesh>
         </geometry>
         <material>
-          <ambient>0 1 0</ambient>
-          <diffuse>0 1 0</diffuse>
+          <ambient>0.25 0.25 0.28</ambient>
+          <diffuse>0.25 0.25 0.28</diffuse>
           <specular>1 1 1 1</specular>
           <pbr>
             <metal>
@@ -389,7 +391,7 @@
           <upper>1e+16</upper>
         </limit>
         <dynamics>
-          <damping>0.004</damping>
+          <damping>0.0016</damping>
         </dynamics>
       </axis>
       <physics>
@@ -399,17 +401,17 @@
       </physics>
     </joint>
     <link name='rotor_3'>
-      <pose>-0.13 -0.2 0.023 0 0 0</pose>
+      <pose>-0.10607 -0.10607 0.025 0 0 0</pose>
       <inertial>
         <pose>0 0 0 0 0 0</pose>
-        <mass>0.025</mass>
+        <mass>0.01</mass>
         <inertia>
-          <ixx>9.75e-06</ixx>
+          <ixx>3.9e-06</ixx>
           <ixy>0</ixy>
           <ixz>0</ixz>
-          <iyy>0.000166704</iyy>
+          <iyy>6.67e-05</iyy>
           <iyz>0</iyz>
-          <izz>0.000167604</izz>
+          <izz>6.7e-05</izz>
         </inertia>
       </inertial>
       <collision name='rotor_3_collision'>
@@ -417,7 +419,7 @@
         <geometry>
           <cylinder>
             <length>0.005</length>
-            <radius>0.1</radius>
+            <radius>0.06</radius>
           </cylinder>
         </geometry>
         <surface>
@@ -433,13 +435,13 @@
         <pose>0 0 0 0 0 0</pose>
         <geometry>
           <mesh>
-            <scale>1 1 1</scale>
+            <scale>0.5 0.5 0.5</scale>
             <uri>model://iris_with_standoffs/meshes/iris_prop_cw.dae</uri>
           </mesh>
         </geometry>
         <material>
-          <ambient>0 1 0</ambient>
-          <diffuse>0 1 0</diffuse>
+          <ambient>0.25 0.25 0.28</ambient>
+          <diffuse>0.25 0.25 0.28</diffuse>
           <specular>1 1 1 1</specular>
           <pbr>
             <metal>
@@ -463,7 +465,7 @@
           <upper>1e+16</upper>
         </limit>
         <dynamics>
-          <damping>0.004</damping>
+          <damping>0.0016</damping>
         </dynamics>
       </axis>
       <physics>

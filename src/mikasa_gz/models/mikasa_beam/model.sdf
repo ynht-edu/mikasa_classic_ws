@@ -5,25 +5,25 @@
       <pose>0 0 0 0 0 0</pose>
       <inertial>
         <mass>0.4</mass>
-        <inertia><ixx>0.04808</ixx><iyy>0.000157</iyy><izz>0.04808</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+        <inertia><ixx>0.02942</ixx><iyy>0.00016</iyy><izz>0.02942</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
       </inertial>
       <collision name="rod_collision">
-        <geometry><box><size>0.056 1.256 0.056</size></box></geometry>
+        <geometry><box><size>0.056 0.956 0.056</size></box></geometry>
         <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
       </collision>
       <visual name="rod_visual">
         <pose>0 0 0 1.5708 0 0</pose>
-        <geometry><capsule><radius>0.028</radius><length>1.2</length></capsule></geometry>
+        <geometry><capsule><radius>0.028</radius><length>0.9</length></capsule></geometry>
         <material><ambient>0.38 0.34 0.30 1</ambient><diffuse>0.38 0.34 0.30 1</diffuse></material>
       </visual>
       <visual name="marker_1">
-        <pose>0 -0.6 0.02 0 0 0</pose>
-        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <pose>0 -0.45 0.015 0 0 0</pose>
+        <geometry><sphere><radius>0.055</radius></sphere></geometry>
         <material><ambient>0.02 0.95 0.08 1</ambient><diffuse>0.02 0.95 0.08 1</diffuse><emissive>0.02 0.95 0.08 1</emissive></material>
       </visual>
       <visual name="marker_2">
-        <pose>0 0.6 0.02 0 0 0</pose>
-        <geometry><sphere><radius>0.05</radius></sphere></geometry>
+        <pose>0 0.45 0.015 0 0 0</pose>
+        <geometry><sphere><radius>0.055</radius></sphere></geometry>
         <material><ambient>0.95 0.02 0.92 1</ambient><diffuse>0.95 0.02 0.92 1</diffuse><emissive>0.95 0.02 0.92 1</emissive></material>
       </visual>
       <sensor name="contact" type="contact">
@@ -35,8 +35,9 @@
         <update_rate>50</update_rate>
       </sensor>
     </link>
+    <!-- tether: two hinges at the eyelet, then a slide that shortens freely and stops at the full 0.45 m -->
     <link name="pivot_1">
-      <pose>0 -0.6 0.043 0 0 0</pose>
+      <pose>0 -0.45 0.025 0 0 0</pose>
       <inertial>
         <mass>0.005</mass>
         <inertia><ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
@@ -48,19 +49,19 @@
       <axis>
         <xyz>1 0 0</xyz>
         <limit><lower>-1.5</lower><upper>1.5</upper></limit>
-        <dynamics><spring_reference>0</spring_reference><spring_stiffness>0.6</spring_stiffness><damping>0.01</damping></dynamics>
+        <dynamics><spring_reference>0</spring_reference><spring_stiffness>0.2</spring_stiffness><damping>0.01</damping></dynamics>
       </axis>
     </joint>
     <link name="tether_1">
-      <pose>0 -0.6 0.043 0 0 0</pose>
+      <pose>0 -0.45 0.025 0 0 0</pose>
       <inertial>
-        <pose>0 0 0.225 0 0 0</pose>
-        <mass>0.02</mass>
-        <inertia><ixx>3.4e-4</ixx><iyy>3.4e-4</iyy><izz>1e-7</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+        <pose>0 0 0.125 0 0 0</pose>
+        <mass>0.01</mass>
+        <inertia><ixx>5.2e-5</ixx><iyy>5.2e-5</iyy><izz>1e-7</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
       </inertial>
       <visual name="cable">
-        <pose>0 0 0.225 0 0 0</pose>
-        <geometry><cylinder><radius>0.004</radius><length>0.45</length></cylinder></geometry>
+        <pose>0 0 0.125 0 0 0</pose>
+        <geometry><cylinder><radius>0.004</radius><length>0.25</length></cylinder></geometry>
         <material><ambient>0.95 0.85 0.15 1</ambient><diffuse>0.95 0.85 0.15 1</diffuse></material>
       </visual>
     </link>
@@ -70,26 +71,53 @@
       <axis>
         <xyz>0 1 0</xyz>
         <limit><lower>-1.5</lower><upper>1.5</upper></limit>
-        <dynamics><spring_reference>0</spring_reference><spring_stiffness>0.6</spring_stiffness><damping>0.01</damping></dynamics>
+        <dynamics><spring_reference>0</spring_reference><spring_stiffness>0.2</spring_stiffness><damping>0.01</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="slide_1">
+      <pose>0 -0.45 0.475 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia><ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <visual name="cable">
+        <pose>0 0 -0.13 0 0 0</pose>
+        <geometry><cylinder><radius>0.004</radius><length>0.26</length></cylinder></geometry>
+        <material><ambient>0.95 0.85 0.15 1</ambient><diffuse>0.95 0.85 0.15 1</diffuse></material>
+      </visual>
+    </link>
+    <!-- the spring only holds the free hook up -->
+    <joint name="tether_1_slide" type="prismatic">
+      <parent>tether_1</parent>
+      <child>slide_1</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-0.2</lower><upper>0</upper></limit>
+        <dynamics><spring_reference>0.005</spring_reference><spring_stiffness>20</spring_stiffness><damping>1</damping></dynamics>
       </axis>
     </joint>
     <link name="hook_1">
-      <pose>0 -0.6 0.493 0 0 0</pose>
+      <pose>0 -0.45 0.475 0 0 0</pose>
       <inertial>
-        <mass>0.01</mass>
+        <mass>0.005</mass>
         <inertia><ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
       </inertial>
       <visual name="hook">
-        <geometry><sphere><radius>0.02</radius></sphere></geometry>
+        <geometry><sphere><radius>0.018</radius></sphere></geometry>
         <material><ambient>0.95 0.75 0.1 1</ambient><diffuse>0.95 0.75 0.1 1</diffuse></material>
       </visual>
     </link>
     <joint name="hook_1_ball" type="ball">
-      <parent>tether_1</parent>
+      <parent>slide_1</parent>
       <child>hook_1</child>
+      <sensor name="tension" type="force_torque">
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+        <topic>/payload/tether_1/wrench</topic>
+      </sensor>
     </joint>
     <link name="pivot_2">
-      <pose>0 0.6 0.043 0 0 0</pose>
+      <pose>0 0.45 0.025 0 0 0</pose>
       <inertial>
         <mass>0.005</mass>
         <inertia><ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
@@ -101,19 +129,19 @@
       <axis>
         <xyz>1 0 0</xyz>
         <limit><lower>-1.5</lower><upper>1.5</upper></limit>
-        <dynamics><spring_reference>0</spring_reference><spring_stiffness>0.6</spring_stiffness><damping>0.01</damping></dynamics>
+        <dynamics><spring_reference>0</spring_reference><spring_stiffness>0.2</spring_stiffness><damping>0.01</damping></dynamics>
       </axis>
     </joint>
     <link name="tether_2">
-      <pose>0 0.6 0.043 0 0 0</pose>
+      <pose>0 0.45 0.025 0 0 0</pose>
       <inertial>
-        <pose>0 0 0.225 0 0 0</pose>
-        <mass>0.02</mass>
-        <inertia><ixx>3.4e-4</ixx><iyy>3.4e-4</iyy><izz>1e-7</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+        <pose>0 0 0.125 0 0 0</pose>
+        <mass>0.01</mass>
+        <inertia><ixx>5.2e-5</ixx><iyy>5.2e-5</iyy><izz>1e-7</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
       </inertial>
       <visual name="cable">
-        <pose>0 0 0.225 0 0 0</pose>
-        <geometry><cylinder><radius>0.004</radius><length>0.45</length></cylinder></geometry>
+        <pose>0 0 0.125 0 0 0</pose>
+        <geometry><cylinder><radius>0.004</radius><length>0.25</length></cylinder></geometry>
         <material><ambient>0.95 0.85 0.15 1</ambient><diffuse>0.95 0.85 0.15 1</diffuse></material>
       </visual>
     </link>
@@ -123,23 +151,50 @@
       <axis>
         <xyz>0 1 0</xyz>
         <limit><lower>-1.5</lower><upper>1.5</upper></limit>
-        <dynamics><spring_reference>0</spring_reference><spring_stiffness>0.6</spring_stiffness><damping>0.01</damping></dynamics>
+        <dynamics><spring_reference>0</spring_reference><spring_stiffness>0.2</spring_stiffness><damping>0.01</damping></dynamics>
+      </axis>
+    </joint>
+    <link name="slide_2">
+      <pose>0 0.45 0.475 0 0 0</pose>
+      <inertial>
+        <mass>0.005</mass>
+        <inertia><ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <visual name="cable">
+        <pose>0 0 -0.13 0 0 0</pose>
+        <geometry><cylinder><radius>0.004</radius><length>0.26</length></cylinder></geometry>
+        <material><ambient>0.95 0.85 0.15 1</ambient><diffuse>0.95 0.85 0.15 1</diffuse></material>
+      </visual>
+    </link>
+    <!-- the spring only holds the free hook up -->
+    <joint name="tether_2_slide" type="prismatic">
+      <parent>tether_2</parent>
+      <child>slide_2</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-0.2</lower><upper>0</upper></limit>
+        <dynamics><spring_reference>0.005</spring_reference><spring_stiffness>20</spring_stiffness><damping>1</damping></dynamics>
       </axis>
     </joint>
     <link name="hook_2">
-      <pose>0 0.6 0.493 0 0 0</pose>
+      <pose>0 0.45 0.475 0 0 0</pose>
       <inertial>
-        <mass>0.01</mass>
+        <mass>0.005</mass>
         <inertia><ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
       </inertial>
       <visual name="hook">
-        <geometry><sphere><radius>0.02</radius></sphere></geometry>
+        <geometry><sphere><radius>0.018</radius></sphere></geometry>
         <material><ambient>0.95 0.75 0.1 1</ambient><diffuse>0.95 0.75 0.1 1</diffuse></material>
       </visual>
     </link>
     <joint name="hook_2_ball" type="ball">
-      <parent>tether_2</parent>
+      <parent>slide_2</parent>
       <child>hook_2</child>
+      <sensor name="tension" type="force_torque">
+        <always_on>1</always_on>
+        <update_rate>50</update_rate>
+        <topic>/payload/tether_2/wrench</topic>
+      </sensor>
     </joint>
     <plugin filename="gz-sim-odometry-publisher-system"
       name="gz::sim::systems::OdometryPublisher">

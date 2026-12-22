@@ -2,7 +2,10 @@
     <arg name="headless" default="false" description="run the gazebo server only, camera still renders" />
     <arg name="gz_ip" default="127.0.0.1" description="interface address gazebo transport uses" />
     <arg name="world_dir" default="$(find-pkg-share mikasa_gz)/worlds" />
-    <arg name="world_file" default="mikasa_transport.sdf" />
+    <arg name="world_file" default="mikasa_transport.sdf.xacro" />
+    <arg name="world_out" default="/tmp/mikasa_transport.sdf" description="where the filled in world is written" />
+    <arg name="beam_mass" default="0.4" description="beam mass, kg" />
+    <let name="render_world" value="$(command 'xacro $(var world_dir)/$(var world_file) beam_mass:=$(var beam_mass) -o $(var world_out)')" />
     <arg name="param_dir" default="$(find-pkg-share mikasa_gz)/config" />
     <arg name="bridge_file" default="bridge.yaml" />
 
@@ -11,9 +14,9 @@
     <set_env name="GZ_SIM_RESOURCE_PATH" value="$(find-pkg-share mikasa_gz)/models" />
     <set_env name="GZ_SIM_SYSTEM_PLUGIN_PATH" value="$(find-pkg-prefix mikasa_gz)/lib/mikasa_gz" />
 
-    <executable name="gazebo" cmd="gz sim -v2 -r $(var world_dir)/$(var world_file)"
+    <executable name="gazebo" cmd="gz sim -v2 -r $(var world_out)"
                 output="screen" unless="$(var headless)" />
-    <executable name="gazebo" cmd="gz sim -v2 -r -s --headless-rendering $(var world_dir)/$(var world_file)"
+    <executable name="gazebo" cmd="gz sim -v2 -r -s --headless-rendering $(var world_out)"
                 output="screen" if="$(var headless)" />
 
     <node pkg="ros_gz_bridge" exec="parameter_bridge" name="gz_bridge" output="screen">

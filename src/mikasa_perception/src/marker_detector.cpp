@@ -1,6 +1,9 @@
 #include "mikasa_perception/marker_detector.hpp"
 
+#include <algorithm>
+
 #include <cv_bridge/cv_bridge.hpp>
+
 #include <opencv2/imgproc.hpp>
 
 namespace mikasa_perception
@@ -30,6 +33,7 @@ MarkerDetector::MarkerDetector(const rclcpp::NodeOptions & options)
   declare_parameter<int>("detection.min_pixels", 20);
   declare_parameter<int>("detection.blur", 3);
   declare_parameter<bool>("debug.publish", false);
+  declare_parameter<int>("debug.scale", 1);
   declare_parameter<std::string>("debug.lock_phase", "descend");
   declare_parameter<std::vector<std::string>>("targets", {"eyelet_1", "eyelet_2", "pad_blue", "pad_red"});
 
@@ -37,6 +41,7 @@ MarkerDetector::MarkerDetector(const rclcpp::NodeOptions & options)
   min_pixels_ = static_cast<int>(get_parameter("detection.min_pixels").as_int());
   blur_size_ = static_cast<int>(get_parameter("detection.blur").as_int());
   publish_debug_ = get_parameter("debug.publish").as_bool();
+  debug_scale_ = std::max<int>(1, get_parameter("debug.scale").as_int());
 
   const auto pos = get_parameter("camera.position").as_double_array();
   const auto rpy = get_parameter("camera.rpy").as_double_array();
@@ -147,7 +152,8 @@ void MarkerDetector::onImage(sensor_msgs::msg::Image::ConstSharedPtr msg)
 
   cv::Mat debug;
   if (publish_debug_) {
-    debug = rgb->image.clone();
+    // drawn on an enlarged copy, the camera image is too small for the labels
+    cv::resize(rgb->image, debug, cv::Size(), debug_scale_, debug_scale_, cv::INTER_CUBIC);
     last_pixels_.clear();
   }
 
@@ -171,8 +177,10 @@ void MarkerDetector::onImage(sensor_msgs::msg::Image::ConstSharedPtr msg)
     target.pub->publish(out);
 
     if (publish_debug_) {
-      last_pixels_[target.name] = *pixel;
-      drawDetection(debug, target.name, *pixel, mask);
+      last_pixels_[target.name] = *pixel * debug_scale_;
+      cv::Mat large_mask;
+      cv::resize(mask, large_mask, debug.size(), 0, 0, cv::INTER_NEAREST);
+      drawDetection(debug, target.name, last_pixels_[target.name], large_mask);
     }
   }
 

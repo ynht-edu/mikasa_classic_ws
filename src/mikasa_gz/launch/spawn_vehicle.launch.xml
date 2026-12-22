@@ -2,7 +2,7 @@
     <arg name="instance" default="0" description="Instance ID, same as the sitl instance" />
     <arg name="vehicle_name" default="uav_$(eval '$(var instance) + 1')" description="gazebo model name, namespace and frame prefix" />
     <arg name="latch_model" default="payload_latch_$(eval '$(var instance) + 1')" />
-    <arg name="latch_pose" default="0,0,-0.23,0,0,0" description="magnet x,y,z,roll,pitch,yaw in the vehicle frame" />
+    <arg name="latch_pose" default="0,0,-0.025,0,0,0" description="magnet x,y,z,roll,pitch,yaw in the vehicle frame" />
     <arg name="param_dir" default="$(find-pkg-share mikasa_gz)/config" />
     <arg name="spawn_file" default="spawn_vehicle.yaml" />
     <arg name="latch_tf_file" default="payload_latch_tf.yaml" />

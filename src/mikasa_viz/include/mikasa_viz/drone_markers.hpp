@@ -52,6 +52,8 @@ private:
   std::string body_mesh_;
   std::string prop_cw_mesh_;
   std::string prop_ccw_mesh_;
+  std::vector<double> body_scale_;
+  double prop_scale_{1.0};
   double alpha_;
   double max_rate_;
   size_t trail_length_;

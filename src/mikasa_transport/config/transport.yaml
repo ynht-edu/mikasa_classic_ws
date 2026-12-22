@@ -31,40 +31,47 @@
       require_ready: true
       scene_samples: 10
     takeoff:
-      height: 1.0
+      height: 0.85
+      airborne_margin: 0.2    # m below the height, from here on the planner sends setpoints
+      tolerance: 0.05         # m from the hover point
+      settle_time: 1.0
     formation:
-      length: 1.2
+      length: 0.9
       coupling_gain: 4.0
       abort_error: 0.5
     payload:
       tether_length: 0.45
-      pivot_height: 0.071
+      pivot_height: 0.053     # m above ground with the beam on the ground
+      hook_offset: 0.025      # m from base_link down to the magnet, latch_pose in mikasa_gz.launch.xml
+    # heights are z of the drone centre
     plan:
-      approach_height: 1.2
-      cruise_height: 1.25
+      approach_height: 0.72
+      latch_height: 0.495     # the tether is slack here
+      cruise_height: 0.9
+      place_height: 0.495
+      retreat_height: 0.68
       hurdle_height: 0.25
       hurdle_margin: 0.1
       duration:
-        approach: 4.0
-        descend: 3.0
-        lift: 3.0
-        transport: 5.0
-        place: 3.0
+        approach: 2.0
+        descend: 1.6
+        lift: 2.2
+        transport: 5.5
+        replan: 4.0
+        place: 2.4
         retreat: 3.0
     latch:
-      hover_offset: 0.23      # m from base_link down to the magnet, latch_pose in mikasa_gz.launch.xml
       capture_radius: 0.10
-      settle_time: 0.5
-      hold_time: 0.5
+      capture_height: 0.01    # m above the free hook
+      settle_time: 0.0
+      hold_time: 0.0
       timeout: 25.0
     place:
-      clearance: 0.03
       yaw_deg: 0.0
       tolerance: 0.06
-      settle_time: 0.5
+      settle_time: 0.8
       timeout: 15.0
     release:
       hold_time: 0.5
     retreat:
-      rise: 0.6
       distance: 0.8

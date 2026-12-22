@@ -4,9 +4,12 @@
     <arg name="use_viz" default="true" />
     <arg name="sitl_dir" default="runs/sitl" />
     <arg name="ardupilot_dir" default="$(env ARDUPILOT_HOME ardupilot)" description="ArduPilot checkout with a built SITL" />
+    <arg name="beam_mass" default="0.4" />
+    <arg name="pad" default="blue" />
     <arg name="beam_offset_lat" default="0.0" />
     <arg name="beam_yaw_deg" default="0.0" />
     <arg name="pad_switch" default="false" />
+    <arg name="pad_switch_delay" default="3.0" />
     <arg name="eval_dir" default="" />
 
     <group>
@@ -15,13 +18,16 @@
             <arg name="use_viz" value="$(var use_viz)" />
             <arg name="sitl_dir" value="$(var sitl_dir)" />
             <arg name="ardupilot_dir" value="$(var ardupilot_dir)" />
+            <arg name="beam_mass" value="$(var beam_mass)" />
         </include>
     </group>
     <group>
         <include file="$(find-pkg-share mikasa_bringup)/launch/transport.launch.xml">
+            <arg name="pad" value="$(var pad)" />
             <arg name="beam_offset_lat" value="$(var beam_offset_lat)" />
             <arg name="beam_yaw_deg" value="$(var beam_yaw_deg)" />
             <arg name="pad_switch" value="$(var pad_switch)" />
+            <arg name="pad_switch_delay" value="$(var pad_switch_delay)" />
             <arg name="eval_dir" value="$(var eval_dir)" />
         </include>
     </group>

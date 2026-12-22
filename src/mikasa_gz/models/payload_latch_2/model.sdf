@@ -8,8 +8,8 @@
         <inertia><ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
       </inertial>
       <visual name="stem">
-        <pose>0 0 0.1 0 0 0</pose>
-        <geometry><cylinder><radius>0.006</radius><length>0.2</length></cylinder></geometry>
+        <pose>0 0 0.0125 0 0 0</pose>
+        <geometry><cylinder><radius>0.006</radius><length>0.025</length></cylinder></geometry>
         <material><ambient>0.2 0.2 0.2 1</ambient><diffuse>0.2 0.2 0.2 1</diffuse></material>
       </visual>
     </link>

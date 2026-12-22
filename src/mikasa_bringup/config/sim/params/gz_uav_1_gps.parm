@@ -23,3 +23,16 @@ GPS_DRV_OPTIONS 4
 # gazebo-iris.parm turns precision landing on
 PLND_ENABLED 0
 RC8_OPTION 0
+
+# rotor thrust is the square of the command, full throttle is 6 N
+MOT_THST_EXPO 1.0
+MOT_THST_HOVER 0.25
+MOT_SPIN_MAX 1.0
+
+# the small airframe turns easier than the iris, the default 0.135 oscillates
+ATC_RAT_RLL_P 0.08
+ATC_RAT_RLL_I 0.4
+ATC_RAT_RLL_D 0.0025
+ATC_RAT_PIT_P 0.08
+ATC_RAT_PIT_I 0.4
+ATC_RAT_PIT_D 0.0025

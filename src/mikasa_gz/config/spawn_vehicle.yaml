@@ -1,9 +1,9 @@
 spawn_uav_1:
   ros__parameters:
     world: mikasa_transport
-    x: -2.2
-    y: -0.6
-    z: 0.205
+    x: -1.15
+    y: -0.45
+    z: 0.105
     R: 0.0
     P: 0.0
     Y: 0.0
@@ -11,9 +11,9 @@ spawn_uav_1:
 spawn_uav_2:
   ros__parameters:
     world: mikasa_transport
-    x: -2.2
-    y: 0.6
-    z: 0.205
+    x: -1.15
+    y: 0.45
+    z: 0.105
     R: 0.0
     P: 0.0
     Y: 0.0

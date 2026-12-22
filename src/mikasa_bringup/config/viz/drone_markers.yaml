@@ -18,6 +18,8 @@
       body: iris.dae
       prop_cw: iris_prop_cw.dae
       prop_ccw: iris_prop_ccw.dae
+      body_scale: [0.816, 0.505, 0.6]
+      prop_scale: 0.5
     rotors:
-      position: [0.13, -0.22, 0.023, -0.13, 0.2, 0.023, 0.13, 0.22, 0.023, -0.13, -0.2, 0.023]
+      position: [0.10607, -0.10607, 0.025, -0.10607, 0.10607, 0.025, 0.10607, 0.10607, 0.025, -0.10607, -0.10607, 0.025]
       ccw: [true, true, false, false]

@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cctype>
 #include <chrono>
+#include <cmath>
 #include <filesystem>
 #include <iomanip>
 #include <sstream>
@@ -20,8 +21,14 @@ TransportEval::TransportEval(const rclcpp::NodeOptions & options)
   }
   const auto uav_odom_topic = declare_parameter<std::string>("topics.uav_odom", "ground_truth/odom");
   const auto latch_topic = declare_parameter<std::string>("topics.latch_state", "payload/latch_state");
+  const auto setpoint_topic = declare_parameter<std::string>("topics.setpoint", "control/pose_setpoint");
   const auto beam_topic = declare_parameter<std::string>("topics.beam_odom", "/payload/ground_truth/odom");
   const auto contacts_topic = declare_parameter<std::string>("topics.contacts", "/payload/contacts");
+  const auto tension_topics = declare_parameter<std::vector<std::string>>(
+    "topics.tension", {"/payload/tether_1/wrench", "/payload/tether_2/wrench"});
+  if (tension_topics.size() != 2) {
+    throw std::runtime_error("topics.tension must list one topic per vehicle");
+  }
   const auto phase_topic = declare_parameter<std::string>("topics.phase", "/planning/phase");
   const auto prompt_topic = declare_parameter<std::string>("topics.prompt", "/mission/prompt");
   const auto event_topic = declare_parameter<std::string>("topics.events", "/eval/events");
@@ -61,7 +68,8 @@ TransportEval::TransportEval(const rclcpp::NodeOptions & options)
     std::filesystem::create_directories(output_dir_);
     csv_.open(output_dir_ + "/ground_truth.csv");
     csv_ << "t,phase,beam_x,beam_y,beam_z,beam_qx,beam_qy,beam_qz,beam_qw,"
-            "uav_1_x,uav_1_y,uav_1_z,uav_2_x,uav_2_y,uav_2_z\n";
+            "uav_1_x,uav_1_y,uav_1_z,uav_2_x,uav_2_y,uav_2_z,"
+            "uav_1_zd,uav_2_zd,uav_1_latched,uav_2_latched,tension_1,tension_2\n";
   }
 
   event_pub_ = create_publisher<std_msgs::msg::String>(event_topic, rclcpp::QoS(50).reliable());
@@ -89,7 +97,19 @@ TransportEval::TransportEval(const rclcpp::NodeOptions & options)
       }));
     subs_.push_back(create_subscription<std_msgs::msg::String>(
       "/" + uavs[i] + "/" + latch_topic, 10, [this, i](const std_msgs::msg::String::ConstSharedPtr msg) {
-        judge_->setLatch(i, msg->data == "attached", now().seconds());
+        latched_[i] = msg->data == "attached";
+        judge_->setLatch(i, latched_[i], now().seconds());
+      }));
+    subs_.push_back(create_subscription<geometry_msgs::msg::PoseStamped>(
+      "/" + uavs[i] + "/" + setpoint_topic, 10,
+      [this, i](const geometry_msgs::msg::PoseStamped::ConstSharedPtr msg) {
+        setpoint_z_[i] = msg->pose.position.z;
+      }));
+    subs_.push_back(create_subscription<geometry_msgs::msg::WrenchStamped>(
+      tension_topics[i], rclcpp::SensorDataQoS(),
+      [this, i](const geometry_msgs::msg::WrenchStamped::ConstSharedPtr msg) {
+        const auto & f = msg->wrench.force;
+        tension_[i] = std::hypot(f.x, f.y, f.z);
       }));
   }
   score_timer_ = create_wall_timer(
@@ -190,6 +210,8 @@ void TransportEval::write_row(double t, const BeamState & beam)
   for (const auto & p : uav_positions_) {
     csv_ << "," << p.x() << "," << p.y() << "," << p.z();
   }
+  csv_ << "," << setpoint_z_[0] << "," << setpoint_z_[1] << "," << latched_[0] << "," << latched_[1]
+       << "," << tension_[0] << "," << tension_[1];
   csv_ << "\n";
 }
 

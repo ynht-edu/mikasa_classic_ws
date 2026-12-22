@@ -9,30 +9,31 @@
       map: map
     # camera link pose in map, gz convention (x forward); must match the world file
     camera:
-      position: [0.0, -3.2, 3.6]
-      rpy: [0.0, 0.85, 1.5708]
+      position: [0.02, -1.7, 2.65]
+      rpy: [0.0, 0.99946, 1.5708]
     detection:
       min_pixels: 20
       blur: 3
     debug:
       publish: true
+      scale: 3                # size of the debug image, times the camera image
       lock_phase: descend     # phase in which the planner fixes the positions, only drawn
     targets: ["eyelet_1", "eyelet_2", "pad_blue", "pad_red"]
     eyelet_1:
       color: green
-      plane_height: 0.06
+      plane_height: 0.045
       topic: /perception/payload/eyelet_1
     eyelet_2:
       color: magenta
-      plane_height: 0.06
+      plane_height: 0.045
       topic: /perception/payload/eyelet_2
     pad_blue:
       color: blue
-      plane_height: 0.006
+      plane_height: 0.008
       topic: /perception/pad/blue
     pad_red:
       color: red
-      plane_height: 0.006
+      plane_height: 0.008
       topic: /perception/pad/red
     # groups of [h_lo, s_lo, v_lo, h_hi, s_hi, v_hi], OpenCV hue 0..179
     hsv:

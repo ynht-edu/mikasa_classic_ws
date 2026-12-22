@@ -4,8 +4,10 @@
     topics:
       uav_odom: ground_truth/odom
       latch_state: payload/latch_state
+      setpoint: control/pose_setpoint
       beam_odom: /payload/ground_truth/odom
       contacts: /payload/contacts
+      tension: ["/payload/tether_1/wrench", "/payload/tether_2/wrench"]
       phase: /planning/phase
       prompt: /mission/prompt
       events: /eval/events
@@ -14,7 +16,7 @@
       placement_error: 0.12    # m, beam centre to pad centre
       placed_height: 0.12      # m, beam centre above ground
       tilt_deg: 10.0
-      uav_separation: 0.67     # m between centres, diagonal of the iris collision box
+      uav_separation: 0.67     # m between centres
       settle_time: 0.5         # s after the release before the placement is measured
       time_limit: 25.0         # s from hover to settled, reported apart from the task result
       max_duration: 180.0
@@ -22,19 +24,19 @@
     scene:
       beam:
         model: mikasa_beam
-        length: 1.256
+        length: 0.956
         radius: 0.028
       uav:
-        radius: 0.235
-        bottom: 0.195
+        radius: 0.21
+        bottom: 0.1
       hurdle:
         x: 0.0
         width: 0.06
         height: 0.25
       pads: ["blue", "red"]
       pad:
-        blue: [1.4, -0.9]
-        red: [1.4, 0.9]
+        blue: [0.85, -0.55]
+        red: [0.85, 0.55]
     output:
       rate: 1.0
       dir: ""

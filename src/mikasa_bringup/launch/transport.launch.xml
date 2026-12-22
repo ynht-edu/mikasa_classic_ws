@@ -1,7 +1,9 @@
 <launch>
+    <arg name="pad" default="blue" description="pad named in the first prompt, blue or red" />
     <arg name="beam_offset_lat" default="0.0" description="beam start offset along y, m" />
     <arg name="beam_yaw_deg" default="0.0" description="beam start yaw, deg" />
     <arg name="pad_switch" default="false" description="change the prompt to the other pad during transport" />
+    <arg name="pad_switch_delay" default="3.0" description="s from both latched to the change" />
     <arg name="use_eval" default="true" description="judge the run from ground truth" />
     <arg name="eval_dir" default="" description="folder for result.yaml and ground_truth.csv" />
 
@@ -23,9 +25,11 @@
         <include file="$(find-pkg-share mikasa_transport)/launch/scenario.launch.xml">
             <arg name="param_dir" value="$(var mission_param_dir)" />
             <arg name="scenario_file" value="$(var scenario_file)" />
+            <arg name="pad" value="$(var pad)" />
             <arg name="beam_offset_lat" value="$(var beam_offset_lat)" />
             <arg name="beam_yaw_deg" value="$(var beam_yaw_deg)" />
             <arg name="pad_switch" value="$(var pad_switch)" />
+            <arg name="pad_switch_delay" value="$(var pad_switch_delay)" />
         </include>
     </group>
     <group if="$(var use_eval)">

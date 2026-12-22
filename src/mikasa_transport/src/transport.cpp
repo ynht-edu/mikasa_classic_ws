@@ -134,7 +134,7 @@ TransportNode::TransportNode(const rclcpp::NodeOptions & options)
   formation_error_pub_ = create_publisher<std_msgs::msg::Float64>(get_parameter("topics.formation_error").as_string(), 10);
 
   const double beam_bottom_at_cruise =
-    cruise_height_ - latch_hover_offset_ - tether_length_ - pivot_height_;
+    cruise_height_ - hook_offset_ - tether_length_ - pivot_height_;
   if (beam_bottom_at_cruise < hurdle_height_ + hurdle_margin_) {
     RCLCPP_WARN(get_logger(), "beam bottom at cruise %.2f m is below hurdle %.2f m + margin %.2f m",
       beam_bottom_at_cruise, hurdle_height_, hurdle_margin_);
@@ -180,40 +180,46 @@ void TransportNode::declareParameters()
 
   declare_parameter<bool>("start.require_ready", true);
   declare_parameter<int>("start.scene_samples", 10);
-  declare_parameter<double>("takeoff.height", 1.0);
+  declare_parameter<double>("takeoff.height", 0.85);
+  declare_parameter<double>("takeoff.airborne_margin", 0.2);
+  declare_parameter<double>("takeoff.tolerance", 0.05);
+  declare_parameter<double>("takeoff.settle_time", 1.0);
 
-  declare_parameter<double>("formation.length", 1.2);
+  declare_parameter<double>("formation.length", 0.9);
   declare_parameter<double>("formation.coupling_gain", 4.0);
   declare_parameter<double>("formation.abort_error", 0.5);
 
   declare_parameter<double>("payload.tether_length", 0.45);
-  declare_parameter<double>("payload.pivot_height", 0.071);
+  declare_parameter<double>("payload.pivot_height", 0.053);
+  declare_parameter<double>("payload.hook_offset", 0.025);
 
-  declare_parameter<double>("plan.approach_height", 1.2);
-  declare_parameter<double>("plan.cruise_height", 1.2);
+  declare_parameter<double>("plan.approach_height", 0.72);
+  declare_parameter<double>("plan.latch_height", 0.495);
+  declare_parameter<double>("plan.cruise_height", 0.9);
+  declare_parameter<double>("plan.place_height", 0.495);
+  declare_parameter<double>("plan.retreat_height", 0.68);
   declare_parameter<double>("plan.hurdle_height", 0.25);
   declare_parameter<double>("plan.hurdle_margin", 0.1);
-  declare_parameter<double>("plan.duration.approach", 6.0);
-  declare_parameter<double>("plan.duration.descend", 4.0);
-  declare_parameter<double>("plan.duration.lift", 4.0);
-  declare_parameter<double>("plan.duration.transport", 8.0);
-  declare_parameter<double>("plan.duration.place", 4.0);
+  declare_parameter<double>("plan.duration.approach", 2.0);
+  declare_parameter<double>("plan.duration.descend", 1.6);
+  declare_parameter<double>("plan.duration.lift", 2.2);
+  declare_parameter<double>("plan.duration.transport", 5.5);
+  declare_parameter<double>("plan.duration.replan", 4.0);
+  declare_parameter<double>("plan.duration.place", 2.4);
   declare_parameter<double>("plan.duration.retreat", 3.0);
 
-  declare_parameter<double>("latch.hover_offset", 0.25);
-  declare_parameter<double>("latch.capture_radius", 0.12);
+  declare_parameter<double>("latch.capture_radius", 0.1);
+  declare_parameter<double>("latch.capture_height", 0.01);
   declare_parameter<double>("latch.settle_time", 1.0);
   declare_parameter<double>("latch.hold_time", 1.0);
   declare_parameter<double>("latch.timeout", 20.0);
   declare_parameter<std::string>("latch.attached_state", "attached");
 
-  declare_parameter<double>("place.clearance", 0.02);
   declare_parameter<double>("place.yaw_deg", 0.0);
   declare_parameter<double>("place.tolerance", 0.06);
-  declare_parameter<double>("place.settle_time", 0.5);
+  declare_parameter<double>("place.settle_time", 0.8);
   declare_parameter<double>("place.timeout", 15.0);
   declare_parameter<double>("release.hold_time", 1.5);
-  declare_parameter<double>("retreat.rise", 0.6);
   declare_parameter<double>("retreat.distance", 0.8);
 
   map_frame_ = get_parameter("frames.map").as_string();
@@ -221,34 +227,40 @@ void TransportNode::declareParameters()
   request_period_ = get_parameter("services.request_period").as_double();
   scene_samples_ = static_cast<int>(get_parameter("start.scene_samples").as_int());
   takeoff_height_ = get_parameter("takeoff.height").as_double();
+  airborne_margin_ = get_parameter("takeoff.airborne_margin").as_double();
+  hover_settle_ = get_parameter("takeoff.settle_time").as_double();
+  takeoff_tolerance_ = get_parameter("takeoff.tolerance").as_double();
   formation_length_ = get_parameter("formation.length").as_double();
   coupling_gain_ = get_parameter("formation.coupling_gain").as_double();
   abort_error_ = get_parameter("formation.abort_error").as_double();
   tether_length_ = get_parameter("payload.tether_length").as_double();
   pivot_height_ = get_parameter("payload.pivot_height").as_double();
+  hook_offset_ = get_parameter("payload.hook_offset").as_double();
   approach_height_ = get_parameter("plan.approach_height").as_double();
   cruise_height_ = get_parameter("plan.cruise_height").as_double();
+  latch_height_ = get_parameter("plan.latch_height").as_double();
+  place_height_ = get_parameter("plan.place_height").as_double();
+  retreat_height_ = get_parameter("plan.retreat_height").as_double();
   hurdle_height_ = get_parameter("plan.hurdle_height").as_double();
   hurdle_margin_ = get_parameter("plan.hurdle_margin").as_double();
   duration_approach_ = get_parameter("plan.duration.approach").as_double();
   duration_descend_ = get_parameter("plan.duration.descend").as_double();
   duration_lift_ = get_parameter("plan.duration.lift").as_double();
   duration_transport_ = get_parameter("plan.duration.transport").as_double();
+  duration_replan_ = get_parameter("plan.duration.replan").as_double();
   duration_place_ = get_parameter("plan.duration.place").as_double();
   duration_retreat_ = get_parameter("plan.duration.retreat").as_double();
-  latch_hover_offset_ = get_parameter("latch.hover_offset").as_double();
   capture_radius_ = get_parameter("latch.capture_radius").as_double();
+  capture_height_ = get_parameter("latch.capture_height").as_double();
   capture_settle_ = get_parameter("latch.settle_time").as_double();
   latch_hold_ = get_parameter("latch.hold_time").as_double();
   latch_timeout_ = get_parameter("latch.timeout").as_double();
   attached_state_ = get_parameter("latch.attached_state").as_string();
-  place_clearance_ = get_parameter("place.clearance").as_double();
   place_yaw_ = get_parameter("place.yaw_deg").as_double() * M_PI / 180.0;
   place_tolerance_ = get_parameter("place.tolerance").as_double();
   place_settle_ = get_parameter("place.settle_time").as_double();
   place_timeout_ = get_parameter("place.timeout").as_double();
   release_hold_ = get_parameter("release.hold_time").as_double();
-  retreat_rise_ = get_parameter("retreat.rise").as_double();
   retreat_distance_ = get_parameter("retreat.distance").as_double();
 }
 
@@ -356,7 +368,7 @@ void TransportNode::stepTakeoff()
 {
   bool all_airborne = true;
   for (auto & uav : uavs_) {
-    const bool airborne = uav.position_map && (*uav.position_map).z() > takeoff_height_ - 0.15;
+    const bool airborne = uav.position_map && (*uav.position_map).z() > takeoff_height_ - airborne_margin_;
     all_airborne = all_airborne && airborne;
     if (airborne) {
       continue;
@@ -375,13 +387,31 @@ void TransportNode::stepTakeoff()
     }
   }
 
-  if (all_airborne) {
+  // the takeoff of ArduPilot ends a bit low, the setpoints bring the drones to the exact hover
+  if (all_airborne && !hovering_) {
     const Eigen::Vector3d p1 = *uavs_[0].position_map;
     const Eigen::Vector3d p2 = *uavs_[1].position_map;
     const Eigen::Vector3d d = p2 - p1;
     reference_.center = 0.5 * (p1 + p2);
+    reference_.center.z() = takeoff_height_;
     reference_.yaw = std::atan2(-d.x(), d.y());
     reference_rate_ = FormationRate();
+    hovering_ = true;
+  }
+  if (!hovering_) {
+    return;
+  }
+  publishSetpoints();
+  for (const auto & uav : uavs_) {
+    if ((*uav.position_map - slotPosition(uav, reference_)).norm() > takeoff_tolerance_) {
+      settled_since_.reset();
+      return;
+    }
+  }
+  if (!settled_since_) {
+    settled_since_ = now();
+  }
+  if ((now() - *settled_since_).seconds() >= hover_settle_) {
     enterPhase(Phase::Approach);
   }
 }
@@ -402,7 +432,8 @@ void TransportNode::stepDescend()
 
 void TransportNode::stepLatch()
 {
-  const Eigen::Vector3d hook_rise(0.0, 0.0, pivot_height_ + tether_length_ + latch_hover_offset_);
+  // the latch is rigid, closed any higher it would make the tether longer
+  const double meet_height = pivot_height_ + tether_length_ + hook_offset_;
   const std::array<Eigen::Vector3d, 2> eyelets{*eyelet_1_frozen_, *eyelet_2_frozen_};
 
   for (size_t i = 0; i < 2; ++i) {
@@ -411,10 +442,9 @@ void TransportNode::stepLatch()
       continue;
     }
     Eigen::Vector3d target = eyelets[i];
-    target.z() = 0.0;
-    target += hook_rise;
+    target.z() = meet_height;
     const double dist = (*uav.position_map - target).norm();
-    if (dist > capture_radius_) {
+    if (dist > capture_radius_ || (*uav.position_map).z() > meet_height + capture_height_) {
       uav.in_capture_since.reset();
       continue;
     }
@@ -465,7 +495,7 @@ void TransportNode::stepTransport()
   }
   if (replan_requested_) {
     replan_requested_ = false;
-    startSegment(padGoal(cruise_height_), duration_transport_);
+    startSegment(padGoal(cruise_height_), duration_replan_);
     RCLCPP_INFO(get_logger(), "replanned transport to %s pad", target_pad_.c_str());
   }
   if (advanceSegment(dt_)) {
@@ -541,8 +571,6 @@ void TransportNode::enterPhase(Phase phase)
   msg.data = phaseName(phase);
   phase_pub_->publish(msg);
 
-  const double latch_height = pivot_height_ + tether_length_ + latch_hover_offset_;
-
   switch (phase) {
     case Phase::Approach: {
       const Eigen::Vector3d mid = 0.5 * (*eyelet_1_.median() + *eyelet_2_.median());
@@ -560,7 +588,7 @@ void TransportNode::enterPhase(Phase phase)
       pad_red_frozen_ = pad_red_.median();
       const Eigen::Vector3d mid = 0.5 * (*eyelet_1_frozen_ + *eyelet_2_frozen_);
       FormationPose goal;
-      goal.center = Eigen::Vector3d(mid.x(), mid.y(), latch_height);
+      goal.center = Eigen::Vector3d(mid.x(), mid.y(), latch_height_);
       goal.yaw = formationYawFromEyelets();
       startSegment(goal, duration_descend_);
       break;
@@ -577,14 +605,14 @@ void TransportNode::enterPhase(Phase phase)
       break;
     case Phase::Place:
       settled_since_.reset();
-      startSegment(padGoal(latch_height + place_clearance_), duration_place_);
+      startSegment(padGoal(place_height_), duration_place_);
       break;
     case Phase::Release:
       released_since_.reset();
       break;
     case Phase::Retreat: {
       FormationPose goal = reference_;
-      goal.center.z() += retreat_rise_;
+      goal.center.z() = retreat_height_;
       // land past the beam, not on it
       goal.center += retreat_distance_ * Eigen::Vector3d(std::cos(goal.yaw), std::sin(goal.yaw), 0.0);
       startSegment(goal, duration_retreat_);

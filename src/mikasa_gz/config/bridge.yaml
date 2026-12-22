@@ -23,6 +23,16 @@
   ros_type_name: ros_gz_interfaces/msg/Contacts
   gz_type_name: gz.msgs.Contacts
   direction: GZ_TO_ROS
+- ros_topic_name: /payload/tether_1/wrench
+  gz_topic_name: /payload/tether_1/wrench
+  ros_type_name: geometry_msgs/msg/WrenchStamped
+  gz_type_name: gz.msgs.Wrench
+  direction: GZ_TO_ROS
+- ros_topic_name: /payload/tether_2/wrench
+  gz_topic_name: /payload/tether_2/wrench
+  ros_type_name: geometry_msgs/msg/WrenchStamped
+  gz_type_name: gz.msgs.Wrench
+  direction: GZ_TO_ROS
 - ros_topic_name: /uav_1/ground_truth/odom
   gz_topic_name: /uav_1/ground_truth/odom
   ros_type_name: nav_msgs/msg/Odometry

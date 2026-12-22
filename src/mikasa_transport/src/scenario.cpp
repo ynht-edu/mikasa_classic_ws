@@ -14,11 +14,10 @@ ScenarioNode::ScenarioNode(const rclcpp::NodeOptions & options)
   declare_parameter<std::string>("topics.latch_state", "payload/latch_state");
   declare_parameter<std::string>("topics.prompt", "/mission/prompt");
   declare_parameter<std::string>("topics.ready", "/mission/ready");
-  declare_parameter<std::string>("topics.phase", "/planning/phase");
   declare_parameter<std::string>("world.set_pose_service", "/world/mikasa_transport/set_pose");
   declare_parameter<double>("startup.settle_time", 3.0);
   declare_parameter<std::string>("beam.model", "mikasa_beam");
-  declare_parameter<std::vector<double>>("beam.nominal", {-1.2, 0.0, 0.03});
+  declare_parameter<std::vector<double>>("beam.nominal", {-0.8, 0.0, 0.029});
   declare_parameter<double>("beam.offset_lat", 0.0);
   declare_parameter<double>("beam.yaw_deg", 0.0);
   declare_parameter<std::string>("prompt.initial", "Pick up the beam and place it on the blue pad");
@@ -53,13 +52,6 @@ ScenarioNode::ScenarioNode(const rclcpp::NodeOptions & options)
   const auto latched_qos = rclcpp::QoS(1).transient_local().reliable();
   prompt_pub_ = create_publisher<std_msgs::msg::String>(get_parameter("topics.prompt").as_string(), latched_qos);
   ready_pub_ = create_publisher<std_msgs::msg::Bool>(get_parameter("topics.ready").as_string(), latched_qos);
-  phase_sub_ = create_subscription<std_msgs::msg::String>(
-    get_parameter("topics.phase").as_string(), latched_qos,
-    [this](std_msgs::msg::String::ConstSharedPtr msg) {
-      if (msg->data == "transport" && !transport_since_) {
-        transport_since_ = now();
-      }
-    });
   set_pose_client_ = create_client<ros_gz_interfaces::srv::SetEntityPose>(
     get_parameter("world.set_pose_service").as_string());
 
@@ -69,7 +61,7 @@ ScenarioNode::ScenarioNode(const rclcpp::NodeOptions & options)
 
   stage_start_ = now();
   timer_ = rclcpp::create_timer(
-    this, get_clock(), rclcpp::Duration::from_seconds(0.2), std::bind(&ScenarioNode::onTimer, this));
+    this, get_clock(), rclcpp::Duration::from_seconds(0.05), std::bind(&ScenarioNode::onTimer, this));
 }
 
 void ScenarioNode::onTimer()
@@ -107,8 +99,11 @@ void ScenarioNode::onTimer()
     case Stage::WaitPlaced:
       break;
     case Stage::Running:
-      if (switch_enabled_ && !switched_ && transport_since_ &&
-        (now() - *transport_since_).seconds() > switch_delay_)
+      if (!latched_since_ && std::none_of(detached_.begin(), detached_.end(), [](bool d) {return d;})) {
+        latched_since_ = now();
+      }
+      if (switch_enabled_ && !switched_ && latched_since_ &&
+        (now() - *latched_since_).seconds() > switch_delay_)
       {
         publishPrompt(switch_prompt_);
         switched_ = true;

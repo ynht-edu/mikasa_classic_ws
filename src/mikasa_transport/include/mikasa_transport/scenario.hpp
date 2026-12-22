@@ -39,14 +39,13 @@ private:
   std::string switch_prompt_;
   double switch_delay_{3.0};
 
-  std::optional<rclcpp::Time> transport_since_;
+  std::optional<rclcpp::Time> latched_since_;
   bool switched_{false};
 
   std::vector<rclcpp::Publisher<std_msgs::msg::Empty>::SharedPtr> detach_pubs_;
   std::vector<rclcpp::Subscription<std_msgs::msg::String>::SharedPtr> latch_state_subs_;
   rclcpp::Publisher<std_msgs::msg::String>::SharedPtr prompt_pub_;
   rclcpp::Publisher<std_msgs::msg::Bool>::SharedPtr ready_pub_;
-  rclcpp::Subscription<std_msgs::msg::String>::SharedPtr phase_sub_;
   rclcpp::Client<ros_gz_interfaces::srv::SetEntityPose>::SharedPtr set_pose_client_;
   rclcpp::TimerBase::SharedPtr timer_;
 };

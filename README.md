@@ -30,20 +30,29 @@ ros2 launch mikasa_bringup demo.launch.xml
 # beam starts 0.2 m to the side, turned 15 degrees
 ros2 launch mikasa_bringup demo.launch.xml beam_offset_lat:=0.2 beam_yaw_deg:=15.0
 
-# prompt changes to the red pad during transport
+# prompt changes to the red pad while carrying
 ros2 launch mikasa_bringup demo.launch.xml pad_switch:=true
 
 # one run without windows, result in runs/test/result.yaml
 ros2 run mikasa_bringup fly.sh runs/test
+
+# the test matrix of the report, tier A or B, one row per flight in runs/matrix/results.csv
+ros2 run mikasa_bringup experiments.py runs/matrix A
+
+# metrics of saved runs
+ros2 run mikasa_eval metrics.py runs/test
 ```
 
 | Argument          | Default | Meaning                                         |
 | ----------------- | ------- | ----------------------------------------------- |
 | `use_viz`         | `true`  | open RViz                                       |
 | `headless`        | `false` | run Gazebo without its window                   |
+| `beam_mass`       | `0.4`   | beam mass, kg                                   |
+| `pad`             | `blue`  | pad in the first prompt, `blue` or `red`        |
 | `beam_offset_lat` | `0.0`   | beam start offset, m                            |
 | `beam_yaw_deg`    | `0.0`   | beam start yaw, deg                             |
-| `pad_switch`      | `false` | change the target pad during transport          |
+| `pad_switch`      | `false` | change the prompt to the other pad while carrying |
+| `pad_switch_delay` | `3.0`  | time from both latched to the change, s         |
 | `eval_dir`        | empty   | folder for `result.yaml` and `ground_truth.csv` |
 | `ardupilot_dir`   | `$ARDUPILOT_HOME` | ArduPilot folder                      |
 
@@ -77,6 +86,7 @@ ros2 run mikasa_bringup fly.sh runs/test
 | `/uav_N/payload/latch_state`                             | `std_msgs/String`                 | out       |
 | `/uav_N/ground_truth/odom`, `/payload/ground_truth/odom` | `nav_msgs/Odometry`               | out       |
 | `/payload/contacts`                                      | `ros_gz_interfaces/Contacts`      | out       |
+| `/payload/tether_N/wrench`                               | `geometry_msgs/WrenchStamped`     | out       |
 
 **mikasa_mavros**
 
@@ -126,7 +136,6 @@ ros2 run mikasa_bringup fly.sh runs/test
 
 | Name                                     | Type                              | Direction |
 | ---------------------------------------- | --------------------------------- | --------- |
-| `/planning/phase`                        | `std_msgs/String`                 | in        |
 | `/uav_N/payload/latch_state`             | `std_msgs/String`                 | in        |
 | `/mission/prompt`                        | `std_msgs/String`                 | out       |
 | `/mission/ready`                         | `std_msgs/Bool`                   | out       |
@@ -140,7 +149,9 @@ ros2 run mikasa_bringup fly.sh runs/test
 | `/mission/prompt`, `/planning/phase`                     | `std_msgs/String`            | in        |
 | `/uav_N/ground_truth/odom`, `/payload/ground_truth/odom` | `nav_msgs/Odometry`          | in        |
 | `/uav_N/payload/latch_state`                             | `std_msgs/String`            | in        |
+| `/uav_N/control/pose_setpoint` (only for the log)        | `geometry_msgs/PoseStamped`  | in        |
 | `/payload/contacts`                                      | `ros_gz_interfaces/Contacts` | in        |
+| `/payload/tether_N/wrench` (only for the log)            | `geometry_msgs/WrenchStamped` | in       |
 | `/eval/events`, `/eval/score`                            | `std_msgs/String`            | out       |
 
 **mikasa_viz**
